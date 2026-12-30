@@ -59,17 +59,19 @@ for slug, (_group, title, lines) in pages.items():
         elif line:
             article += '<p>' + line.replace('REPO/', repo) + '</p>'
     if slug == 'home':
-        title = '<span aria-hidden="true">¶</span>prosevoice'
+        heading = '<span aria-hidden="true">¶</span>prosevoice'
+        title = 'User guide'
         sidebar = ''
     else:
+        heading = escape(title)
         sidebar = f'<aside><strong>On this page</strong>{toc}</aside>'
     target = out / url(slug).removeprefix(prefix)
     target.mkdir(exist_ok=True)
     (target / 'index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · prosevoice</title><link rel="stylesheet" href="{prefix}style.css"></head>
+<title>{escape(title)} · prosevoice</title><link rel="stylesheet" href="{prefix}style.css"></head>
 <body><header><a href="{prefix}">¶ prosevoice</a><a href="https://github.com/dixson3/prose-voice">GitHub ↗</a></header>
 <details><summary>Guide menu</summary><nav aria-label="Mobile guide">{nav}</nav></details>
-<div class="layout"><nav aria-label="Guide">{nav}</nav><main class="{'hero' if slug == 'home' else 'detail'}"><h1>{title}</h1>{article}</main>
+<div class="layout"><nav aria-label="Guide">{nav}</nav><main class="{'hero' if slug == 'home' else 'detail'}"><h1>{heading}</h1>{article}</main>
 {sidebar}</div></body></html>''')
 (out / 'style.css').write_bytes((base / 'style.css').read_bytes())

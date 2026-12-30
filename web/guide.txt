@@ -1,7 +1,7 @@
 home|Start here|prosevoice
 <p class="subtitle">An agent skill for drafting and reviewing persuasive or explanatory Markdown essays.</p>
 Bring your voice and a specific reader to a Markdown essay. Your agent uses prosevoice to draft, check evidence and propose edits you can judge in context.
-Install for your account across projects with <code>-g</code>. Omit it for a project installation.
+The <code class="flag">-g</code> flag installs the skill for your account across projects. Omit it for a project installation.
 $npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
 <div class="actions"><a href="review/">Run your first review</a><a href="#tasks">Choose a task</a></div>
 #tasks|Choose a task

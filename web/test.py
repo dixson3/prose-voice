@@ -82,7 +82,7 @@ def validate(files):
     for path, page in pages.items():
         source = files[path + 'index.html']
         title = source.split('<title>')[1].split('</title>')[0]
-        assert title and title not in titles
+        assert title and '<' not in title and title not in titles
         titles.add(title)
         tags = [tag for tag, _ in page.tags]
         assert tags.count('h1') == 1 and 'details' in tags and 'summary' in tags
