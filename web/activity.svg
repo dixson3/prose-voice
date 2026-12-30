@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1810" role="img" aria-labelledby="title desc">
+<title id="title">Prosevoice activity from request to delivery</title><desc id="desc">Follow guarded decisions for eligibility, setup, gate choice, approval and corrections. The accompanying guide describes each route.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#584483"/></marker></defs>
+<rect width="1020" height="1900" fill="#faf9ff"/>
+<style>text{font:16px sans-serif;text-anchor:middle;fill:#211839}path.edge{fill:none;stroke:#584483;stroke-width:2;marker-end:url(#arrow)}rect.action,polygon{fill:#e7defe;stroke:#39285e;stroke-width:2}</style>
+<circle cx="470" cy="22" r="12"/><path class="edge" d="M470 34V54"/>
+<polygon points="384,90 470,54 556,90 470,126"/><text x="470" y="95">Eligible?</text>
+<path class="edge" d="M556 90H795"/>
+<text x="675" y="77">[inactive]</text>
+<circle cx="810" cy="90" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="810" cy="90" r="9"/><path class="edge" d="M470 126V154"/>
+<text x="505" y="144">[yes]</text>
+<polygon points="438,190 470,154 502,190 470,226"/><path class="edge" d="M470 226V246"/>
+<rect class="action" x="342" y="246" width="256" height="48" rx="16"/><text x="470" y="275">Check tools and guidance</text>
+<path class="edge" d="M470 294V324"/>
+<polygon points="384,360 470,324 556,360 470,396"/><text x="470" y="365">Ready?</text>
+<path class="edge" d="M384 360H245"/>
+<text x="310" y="350">[no]</text>
+<polygon points="74,360 160,324 246,360 160,396"/><text x="160" y="365">Explicit?</text>
+<path class="edge" d="M160 324V264"/>
+<text x="201" y="297">[edit]</text>
+<rect class="action" x="32" y="216" width="256" height="48" rx="16"/><text x="160" y="245">Skip quietly</text>
+<path class="edge" d="M160 216V175"/>
+<circle cx="160" cy="160" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="160" cy="160" r="9"/><path class="edge" d="M160 396V441"/>
+<text x="195" y="420">[yes]</text>
+<rect class="action" x="32" y="441" width="256" height="48" rx="16"/><text x="160" y="470">List needs and choose scope</text>
+<path class="edge" d="M160 489V524"/>
+<polygon points="74,560 160,524 246,560 160,596"/><text x="160" y="565">Approve?</text>
+<path class="edge" d="M246 560H310"/>
+<text x="278" y="540">[defer]</text>
+<circle cx="325" cy="560" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="325" cy="560" r="9"/><path class="edge" d="M74 560H15V190H438"/>
+<text x="312" y="166">[approve and retry]</text>
+<path class="edge" d="M470 396V524"/>
+<text x="501" y="455">[yes]</text>
+<polygon points="384,560 470,524 556,560 470,596"/><text x="470" y="565">Gate?</text>
+<path class="edge" d="M470 596V666"/>
+<text x="518" y="630">[REVIEW]</text>
+<rect class="action" x="342" y="666" width="256" height="48" rx="16"/><text x="470" y="695">Evidence and provenance</text>
+<path class="edge" d="M384 560H365V631H160V666"/>
+<text x="240" y="619">[DRAFT]</text>
+<rect class="action" x="32" y="666" width="256" height="48" rx="16"/><text x="160" y="695">Voice and readability</text>
+<path class="edge" d="M160 714V796"/>
+<rect class="action" x="32" y="796" width="256" height="48" rx="16"/><text x="160" y="825">Sources and grammar</text>
+<path class="edge" d="M160 844V996"/>
+<polygon points="132,1032 160,996 188,1032 160,1068"/><path class="edge" d="M470 714V784"/>
+<polygon points="384,820 470,784 556,820 470,856"/><text x="470" y="825">Challenge?</text>
+<path class="edge" d="M556 820H725"/>
+<text x="641" y="793">[challenge due]</text>
+<rect class="action" x="726" y="796" width="248" height="48" rx="16"/><text x="850" y="825">Test premise</text>
+<path class="edge" d="M850 844V912H499"/>
+<path class="edge" d="M470 856V876"/>
+<text x="510" y="871">[skip]</text>
+<polygon points="441,912 470,876 499,912 470,948"/><path class="edge" d="M470 948V996"/>
+<polygon points="441,1032 470,996 499,1032 470,1068"/><path class="edge" d="M188 1032H441"/>
+<path class="edge" d="M470 1068V1100"/>
+<polygon points="384,1136 470,1100 556,1136 470,1172"/><text x="470" y="1141">Edit?</text>
+<path class="edge" d="M384 1136H289"/>
+<text x="337" y="1123">[no]</text>
+<rect class="action" x="32" y="1112" width="256" height="48" rx="16"/><text x="160" y="1141">Return findings</text>
+<path class="edge" d="M160 1160V1200"/>
+<circle cx="160" cy="1215" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="160" cy="1215" r="9"/><path class="edge" d="M470 1172V1204"/>
+<text x="503" y="1191">[yes]</text>
+<polygon points="441,1240 470,1204 499,1240 470,1276"/><path class="edge" d="M470 1276V1306"/>
+<rect class="action" x="342" y="1306" width="256" height="48" rx="16"/><text x="470" y="1335">Propose bounded edit</text>
+<path class="edge" d="M470 1354V1384"/>
+<polygon points="384,1420 470,1384 556,1420 470,1456"/><text x="470" y="1425">Approve?</text>
+<path class="edge" d="M384 1420H288V1240H441"/>
+<text x="332" y="1289">[revise]</text>
+<path class="edge" d="M470 1456V1496"/>
+<text x="503" y="1480">[yes]</text>
+<polygon points="384,1532 470,1496 556,1532 470,1568"/><text x="470" y="1537">Visual?</text>
+<path class="edge" d="M384 1532H290"/>
+<text x="335" y="1501">[approved]</text>
+<rect class="action" x="32" y="1508" width="256" height="48" rx="16"/><text x="160" y="1537">Insert agreed figure</text>
+<path class="edge" d="M160 1556V1640H441"/>
+<path class="edge" d="M470 1568V1604"/>
+<text x="504" y="1590">[skip]</text>
+<polygon points="441,1640 470,1604 499,1640 470,1676"/><path class="edge" d="M470 1676V1730"/>
+<circle cx="470" cy="1745" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="470" cy="1745" r="9"/><path class="edge" d="M556 560H1150V624"/>
+<text x="888" y="549">[READY]</text>
+<g transform="translate(300 0)"><polygon points="822,660 850,624 878,660 850,696"/><path class="edge" d="M850 696V720"/>
+<rect class="action" x="722" y="720" width="256" height="48" rx="16"/><text x="850" y="749">Check sources and anchors</text>
+<path class="edge" d="M850 768V920H690V994"/>
+<polygon points="604,1030 690,994 776,1030 690,1066"/><text x="690" y="1035">Blocked?</text>
+<path class="edge" d="M776 1030H820"/>
+<text x="806" y="994">[yes]</text>
+<rect class="action" x="821" y="1006" width="172" height="48" rx="16"/><text x="907" y="1035">Resolve blockers</text>
+<path class="edge" d="M907 1006H997V660H878"/>
+<text x="944" y="643">[retry]</text>
+<path class="edge" d="M690 1066V1116"/>
+<text x="716" y="1091">[no]</text>
+<rect class="action" x="583" y="1116" width="214" height="48" rx="16"/><text x="690" y="1145">Full editorial checks</text>
+<path class="edge" d="M690 1164V1224"/>
+<polygon points="604,1260 690,1224 776,1260 690,1296"/><text x="690" y="1265">Settled?</text>
+<path class="edge" d="M776 1260H914V1054"/>
+<text x="944" y="1195">[no]</text>
+<path class="edge" d="M690 1296V1354"/>
+<text x="720" y="1325">[yes]</text>
+<polygon points="604,1390 690,1354 776,1390 690,1426"/><text x="690" y="1395">Export?</text>
+<path class="edge" d="M776 1390H895V1486"/>
+<text x="854" y="1360">[requested]</text>
+<rect class="action" x="800" y="1486" width="190" height="48" rx="16"/><text x="895" y="1515">Verify export</text>
+<path class="edge" d="M690 1426V1486"/>
+<text x="717" y="1454">[no]</text>
+<rect class="action" x="596" y="1486" width="188" height="48" rx="16"/><text x="690" y="1515">Return Markdown</text>
+<path class="edge" d="M690 1534V1604"/>
+<polygon points="662,1640 690,1604 718,1640 690,1676"/><path class="edge" d="M895 1534V1640H718"/>
+<path class="edge" d="M690 1676V1730"/>
+<circle cx="690" cy="1745" r="14" fill="white" stroke="black" stroke-width="2"/><circle cx="690" cy="1745" r="9"/></g></svg>

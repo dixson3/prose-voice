@@ -1,6 +1,6 @@
 # Preview the user guide
 
-From the repository root with uv and Python 3.11+ available, run these commands in order. The build replaces `web/build/` using only `guide.txt`, `style.css` and the shared Python layout. Tests inspect that output and exercise invalid in-memory variants.
+From the repository root with uv and Python 3.11+ available, run these commands in order. The build replaces `web/build/` using only `guide.txt`, `activity.svg`, `style.css` and the shared Python layout. Tests inspect that output and exercise invalid in-memory variants.
 
 ```sh
 uv run --no-project python web/build.py

@@ -1,105 +1,258 @@
-home|Start here|prosevoice
-<p class="subtitle">An agent skill for drafting and reviewing persuasive or explanatory Markdown essays.</p>
-Bring your voice and a specific reader to a Markdown essay. Your agent uses prosevoice to draft, check evidence and propose edits you can judge in context.
-The <code class="flag">-g</code> flag installs the skill for your account across projects. Omit it for a project installation.
-$npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
-<div class="actions"><a href="review/">Run your first review</a><a href="#tasks">Choose a task</a></div>
-#tasks|Choose a task
+home|Start here|Start writing
+Open your writing project and paste this into your agent chat.
+$Use prosevoice to turn my notes into a short explanatory essay for the next shift lead in handoff.md. Yesterday I left “waiting on parts” and went home. Nobody knew who would call the supplier. Now I record the next action and its owner. Draft in chat only. Keep my quoted words and ask before saving.
+Example agent reply
+>I left “waiting on parts” for the next shift lead. Who would call the supplier? My note didn’t say. Now I name the person responsible and write down the next action.
+Keep the question or give a concrete example. Try this follow-up.
+$Keep the question. Add “I’ll call the supplier at eight.” Save just this draft in handoff.md.
+Ask for prosevoice by name in ordinary language or use /prosevoice where available. With filled reader and voice files you can start immediately. An agent might say “I need AUDIENCE.md and VOICE.md before reviewing.”
+$Help me choose project or personal guidance. Show me the missing templates and proposed answers before writing. Check again once I approve setup.
+#tasks|Try it in your project
 <div class="cards">
-+prompts|Writing prompts|Draft a piece or challenge a multipart argument.
-+guidance|Voice and audience|Teach the agent your language and reader expectations.
-+decisions|Editorial decisions|Decide which edits to approve before export.
-+help|Commands and help|Look up a command or unblock a review.
++review|Try the handoff|Review a complete passage and choose one edit.
++guidance|Shape the advice|Tell the agent who reads the note and how you write.
++activity|Follow the decisions|See where the agent waits for you.
 </div>
+New here? <a href="review/#install">Install prosevoice</a>.
 review|Start here|Your first review
-#install|Install the skill
-Check for Node.js 22.20+, Git and uv with Python 3.11+ in your terminal. Run this with <code>-g</code> to install for your account across projects. Omit that flag for a project installation.
-$npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
-To limit installation to one Git project, run it there without <code>-g</code>. The installer normally detects agents, or uses the current agent and shared universal agents inside a recognized harness. Select your agent with <code>-a pi</code> or <code>-a claude-code</code> before <code>-y</code> if needed. Restart the agent. In a harness that exposes skill slash commands, start with <code>/prosevoice</code>. Otherwise ask by name.
->Use prosevoice to set up this writing project. Preview the reminder rule and show me which guides need filling.
-Choose guidance scope independently of installation. For manual setup, open Bash in the writing project and define the pv function for your installation. For a global install use
-$pv() { uv run --script "$HOME/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
-For a project install use
-$pv() { uv run --script "$(git rev-parse --show-toplevel)/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
-#setup|Fill the two guides
-$pv init
-This creates missing config and templates under .prosevoice/ without overwriting files. Use <code>pv init --scope user</code> for personal defaults. In VOICE.md under Register write “Use short active sentences. Keep my first-person observations.” In AUDIENCE.md under The reader write “A shift lead who needs to hand off an unfinished job.” Replace placeholder instructions and remove the line containing <code>pv-template: unfilled</code> from each completed file.
-Run this read-only preview to see proposed reminder edits.
-$pv rule
-!Inspect every proposed destination and confirm the changes before applying them. Even after <code>pv init --scope project</code>, discovered installations can target both project and user-wide agent instructions, including <code>~/.pi/agent/AGENTS.md</code>.
-$pv rule --apply
-$pv check
-In the check output, <code>ready: true</code> means the required tools and guides are available. Look in <code>rules</code> and <code>actions</code> for a missing or stale reminder. It can need attention while an explicit review can proceed. Preview again with <code>pv rule</code>, confirm destinations before applying edits and rerun <code>pv check</code> to verify the result.
-If guidance still appears missing or unfilled, run <code>pv resolve</code>, finish the selected files and repeat the check. <a href="../help/">Diagnose remaining setup actions</a>.
-#sample|Review a handoff
-Save this invented example as <code>handoff.md</code> in the project.
+#sample|Review handoff.md
+Save these paragraphs as handoff.md in your writing project. Send the request below to your agent.
 ~# Before the shift ends§§I leave a note when a job is unfinished. Yesterday I wrote “waiting on parts” and went home.§§The next lead needed to know who would call the supplier. I now write the next action and the name of the person responsible.
-Send this to your agent. The helper checks setup. The agent reads the essay and judges whether the instructions work for the reader.
->Use prosevoice to review handoff.md as an explanatory essay for shift leads. Report gaps in the instructions and propose changes before editing.
-An illustrative finding might read “The closing sentence gives a rule, but the lead has only seen the incomplete note. Show a replacement they can use.”
->Append only this example to handoff.md and review it again. “Mira will call the supplier at 9 am about the missing parts.”
-<a href="../prompts/">Choose the next review or drafting prompt</a> · <a href="REPO/README.md">Installation reference</a>
+$Use prosevoice for an explanatory review of handoff.md for the next shift lead. Give findings and one proposed line in chat. Leave the file alone.
+Example reply
+>Who will call the supplier? The last paragraph explains your habit but leaves the caller unnamed. If you own the call, add “I’ll call the supplier at eight.”
+Decline if the assignment is uncertain. If you confirmed the time, reply with this.
+$Append only “I’ll call the supplier at eight.” to the final paragraph. Recheck the caller and time.
+>Example result — The outgoing writer owns the eight o’clock call. The quoted note still shows yesterday’s mistake.
+#setup|When setup interrupts
+If ready, continue with <a href="../prompts/">another request</a>. If guidance is missing, try this.
+$Which files are missing? Explain project versus user scope and propose just the missing files. Wait for approval, then help me fill them and retry the check.
+Inspect every reminder destination and confirm before writing. <a href="../guidance/">Choose guidance</a>.
+#install|Install the skill
+Use Node.js 22.20+, Git and uv with Python 3.11+. Run in your terminal for your user account. Omit -g for this project. Choose your agent with -a pi or -a claude-code as appropriate before running. Restart the agent session and ask for prosevoice by name.
+$npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
+<a href="REPO/README.md">Installation details</a>
 prompts|Writing|Prompts for daily work
-#draft|Draft from notes
->Develop my notes about late orders into an explanatory Markdown draft in orders.md. Use the project voice and flag unsupported claims.
-Expect a working draft with a grammar pass and visible questions about missing evidence. Ask for review explicitly when you want deeper checks.
-#review|Review in reading order
->Review orders.md for evidence and clarity. Quote each weak passage and suggest a revision.
-Expect copy and evidence findings tied to specific passages. For a series, specify the order.
->Review open.md then close.md as one persuasive essay. Check each part and identify repeated openings and gaps between parts.
-Expect individual findings plus a judgment on the whole argument. Persuasive review adds an adversarial critique and a cold reader’s response. Explanatory review checks the accuracy and clarity of the account.
+These example conversations use the <a href="../review/#sample">handoff passage</a>.
+#draft|Develop notes
+$Use prosevoice to explain my notes in chat for a shift lead. Yesterday: waiting on parts. Today: record an owner. Ask about gaps.
+>Who calls the supplier? I can open with yesterday’s note.
+Name the caller or leave it as an open question.
+#review|Ask for critique
+$Critique handoff.md without rewriting. Where does the reader hesitate?
+>The lead knows the status but lacks a caller.
+$Check the claim that delays doubled against log.md. Show evidence only.
+>One late delivery appears in the log. We need a baseline.
+Supply another log or withdraw the comparison.
+$Review open.md then close.md as one explanation. Give findings for each and the whole in reading order.
+>The opening names the delay. The ending names a buyer. Together they leave the transfer of responsibility unexplained.
+$Add only “The buyer takes over at eight.” to close.md and recheck the transition.
 #challenge|Test the premise
->Pressure-test the premise of orders.md even though it explains a process. Rerun both reviews and give me the strongest objection and response.
-The critic writes a counter-essay and the steelman responds with recommendations. The agent can reuse both reports only for the same part set with matching premise fingerprints for every part. A changed fingerprint, missing report or explicit rerun triggers fresh work.
-#export|Request final delivery
->Check orders.md for final readiness. Show unresolved issues and skipped tools. Once I approve the corrections, export a PDF and verify it against the Markdown.
-Expect editorial checks for voice, readability, facts, provenance, grammar and citations before conversion. Keep the Markdown source and editable visuals. Verify layout, figures and notes in the export. Distribution is up to you. <a href="../decisions/#ready">Check readiness blockers</a>.
-guidance|Writing|Shape the suggestions
-#voice|Give an editor a boundary
-In <a href="REPO/skills/prosevoice/templates/VOICE.md">VOICE.md</a> use Register for dialect and tone, Readability for sentence flow and Do / Don't for examples. Under How the author argues, protect a verdict such as “I would wait.” Identify analogies and deliberate hedges such as “in my experience” that affect meaning.
-#reader|Test a replacement aloud
-In <a href="REPO/skills/prosevoice/templates/AUDIENCE.md">AUDIENCE.md</a> describe a first-time dispatcher under The reader. Add the <a href="REPO/examples/AUDIENCE.md">example De-jargon table</a> entry <code>utilize → use</code>. With a direct voice, “I would wait. Then utilize the backup route.” becomes “I would wait. Then use the backup route.” The verdict stays. In “Utilization rose” the noun needs a separate decision. In a quoted button label “utilize” may need to match the screen. Ask for context before changing it.
-#figures|Guide a figure
-Use Figure text in AUDIENCE.md for accessible labels. Run <code>pv init --illustrations</code> and fill Style block and Aspect in <a href="REPO/skills/prosevoice/templates/ILLUSTRATIONS.md">ILLUSTRATIONS.md</a>, for example “Flat line drawing, wide 16:9.” Remove the unfilled marker. Adopt the filled <a href="REPO/examples/VOICE.md">voice</a> and <a href="REPO/examples/ILLUSTRATIONS.md">illustration examples</a> by deliberately copying and adapting them. Setup seeds blank templates.
-#config|Verify the selected files
-Save strict JSON in .prosevoice/config.json at the project root or $XDG_CONFIG_HOME/prosevoice/config.json (default ~/.config/prosevoice/config.json) for the user.
-${"schema_version": 1, "guidance": {"VOICE.md": ["docs/voice.md"]}, "artifacts": {"location": "adjacent"}}
-Settings increase in priority from builtin to user to project to --set. The highest list for each filename replaces lower lists. The first usable file wins independently per guide, starting with configured paths, then project .prosevoice/ and finally the user directory. Compare effective sources with attempted paths and try a temporary override.
-$pv config§pv resolve§pv resolve --set 'guidance.VOICE.md=["docs/voice.md"]'
-<a href="../help/#reports">Locate reports for this configuration</a>.
-decisions|Writing|Approve changes and export
-#scope|Choose the working source
+$Use prosevoice to challenge my persuasive case for requiring named callers in handoff.md. Give the strongest objection and response.
+>A rota already assigns calls. A named backup still helps when shifts change.
+Narrow the claim to shift changes. Both curmudgeon and steelman reports can be reused for the same part set with matching fingerprints for every part. If either is absent or a fingerprint changes, repeat the pair.
+$Rerun both premise reviews even if the parts match.
+#export|Choose a visual and delivery
+$Would a timeline in handoff.md clarify the change at eight? Suggest placement first.
+>After the final paragraph, show the call before the transfer.
+Skip it or approve the figure and placement. <a href="../guidance/figures/">Check the labels</a>.
+$Run READY on handoff.md and tell me what still blocks delivery.
+>Example — The delay comparison needs a source.
+$Remove just that comparison and recheck. Return Markdown.
+$After clearance export handoff.md to PDF and verify the call time and caption in the rendered file.
+>Example — Both appear together on page one. Keep the editable Markdown.
+guidance|Writing|Shape the advice
+For handoff.md start with the reader and your voice. Add picture instructions when diagrams recur. Use settings if files already live elsewhere.
+#reader|AUDIENCE.md
+Try this when the lead understands shifts but needs a clear assignment. <a href="audience/">Who reads the handoff?</a>
+#voice|VOICE.md
+Try this when advice weakens your judgment. <a href="voice/">How should it sound?</a>
+#figures|ILLUSTRATIONS.md
+Try this when a recurring transfer needs consistent labels. <a href="figures/">Would a figure help?</a>
+#config|Optional settings
+Ordinary placement works for most projects. <a href="config/">Trace a custom file and report</a>.
+$Create only missing blank reader and voice templates in this project after I confirm. Help me fill them from my own samples and show the proposal before saving.
+Adapt <a href="REPO/examples/VOICE.md">filled examples</a> deliberately. Replace placeholders and remove the entire pv-template: unfilled comment. Check the selected files before review.
+guidance/audience|Guidance|AUDIENCE.md
+#choose|Who reads the handoff?
+Use this when the lead understands shifts but needs a clear assignment. Save .prosevoice/AUDIENCE.md in the project or use the <a href="../config/">user directory</a>. The agent could ask “What does the lead know? Which action comes next?”
+$Compare handoff.md with my own notes in log.md for the next shift lead. Propose AUDIENCE.md for this project and wait for approval.
+#example|Fill the template
+Start with the <a href="REPO/skills/prosevoice/templates/AUDIENCE.md">blank template</a> or adapt the <a href="REPO/examples/AUDIENCE.md">filled example</a>. Replace placeholders and delete the entire pv-template: unfilled comment once complete.
+~## The reader§The next shift lead knows the roster and must confirm the supplier call.§## Register§Use direct shop language.§## Loosen for the reader (density)§Separate status from ownership.§## De-jargon table§| Term | Replacement |§| --- | --- |§| initiate | start |§## Figure text (accessibility vs. print)§Spell out the caller and time in large type.
+$Save only the agreed project AUDIENCE.md and show which guidance and settings won.
+#trial|Try one change
+$Test “I initiate the call at eight” in handoff.md against this guidance in chat. Include the reason for your advice.
+“I initiate the call” becomes “I start the call.” Review “initiated” for tense and preserve a quoted “Initiate” button. Essay audience frontmatter overrides only the persona.
+Change one instruction, rerun the same passage and compare the results before keeping it.
+guidance/voice|Guidance|VOICE.md
+#choose|How should it sound?
+Use this when advice weakens your judgment. Save .prosevoice/VOICE.md in the project or use the <a href="../config/">user directory</a>. The agent could ask “Which lines sound like you? Which uncertainties matter?”
+$Compare handoff.md with my own notes in log.md for the next shift lead. Propose VOICE.md for this project and wait for approval.
+#example|Fill the template
+Start with the <a href="REPO/skills/prosevoice/templates/VOICE.md">blank template</a> or adapt the <a href="REPO/examples/VOICE.md">filled example</a>. Replace placeholders and delete the entire pv-template: unfilled comment once complete.
+~## How the author argues (patterns to preserve)§Give the mistake before the verdict. Preserve “I think”.§## Register / mechanics§Use first person and US spelling.§## Readability (flow & density)§Keep the caller close to the verb.§## Do / Don't§Name the action. Avoid operational jargon.§## Generative-cadence tells (AI slop)§Cut repeated summaries.§## Forms (optional)§Close a handoff with an owner.
+$Save only the agreed project VOICE.md and show which guidance and settings won.
+#trial|Try one change
+$Test “I initiate the call at eight” in handoff.md against this guidance in chat. Include the reason for your advice.
+“I think we should initiate the call at eight” becomes “I think we should call at eight.” The writer still owns the uncertainty.
+Change one instruction, rerun the same passage and compare the results before keeping it.
+guidance/figures|Guidance|ILLUSTRATIONS.md
+#choose|Would a figure help?
+Use this when a recurring transfer needs consistent labels. Save .prosevoice/ILLUSTRATIONS.md in the project or use the <a href="../config/">user directory</a>. The agent could ask “Which event comes first? Can the lead read this on a phone?”
+$Compare handoff.md with my own notes in log.md for the next shift lead. Propose ILLUSTRATIONS.md for this project and wait for approval.
+#example|Fill the template
+Start with the <a href="REPO/skills/prosevoice/templates/ILLUSTRATIONS.md">blank template</a> or adapt the <a href="REPO/examples/ILLUSTRATIONS.md">filled example</a>. Replace placeholders and delete the entire pv-template: unfilled comment once complete.
+~## Style block§High contrast, large labels. Show “I call at eight” before “Lead checks at nine”.§## Aspect§Landscape 3:2§## Accuracy and accessibility§Alt text: I call the supplier at eight and the next lead checks at nine.§Caption: Record the answer in the shift log.
+$Save only the agreed project ILLUSTRATIONS.md and show which guidance and settings won.
+#trial|Try one change
+$Test “I initiate the call at eight” in handoff.md against this guidance in chat. Include the reason for your advice.
+Confirm the nine o’clock check first. Preferences set no quota and never commission art. Missing guidance allows writing and requested visuals alike.
+$Propose one timeline after the final paragraph. Wait for my approval of placement and production.
+Expect the call before the check. Approve that placement and inspect labels, alt text and caption in the export or say “Skip the figure.”
+Change one instruction, rerun the same passage and compare the results before keeping it.
+guidance/config|Guidance|config.json
+#placement|Where settings live
+Install the skill for the agent. Store guidance and config.json in &lt;project&gt;/.prosevoice/ or $XDG_CONFIG_HOME/prosevoice/ (default ~/.config/prosevoice/). Reminder destinations depend on discovered installations. Inspect them separately. Use ordinary placement unless you need shared paths or different report storage.
+$For the next shift lead, propose project settings to use our existing reader file for handoff.md and keep reports nearby. Show the diff before saving. Which directory should we share? Should reports enter Git?
+#layout|Try a project configuration
+~handoff.md§.prosevoice/config.json§.prosevoice/VOICE.md§.prosevoice/ILLUSTRATIONS.md§notes/reader.md§team/lead.md
+Use strict JSON in .prosevoice/config.json.
+~{§  "schema_version": 1,§  "guidance": {§    "AUDIENCE.md": ["notes/reader.md", "team/lead.md"],§    "VOICE.md": [".prosevoice/VOICE.md"]§  },§  "artifacts": {"location": "adjacent"}§}
+Settings increase in priority from builtin to user to project to per-invocation --set. Each filename’s list replaces its own earlier list independently. Relative paths start at the user config directory, project root and invocation directory respectively. For each name take the first usable configured candidate, then try project and user defaults. An unfilled notes/reader.md yields to filled team/lead.md. A trailing comma or unsupported setting causes an error. Correct the file and retry.
+#compare|Compare results
+$Approve only that project config. Show provenance, attempted paths and the selected reader. Review “I initiate the call at eight” in handoff.md for the shift lead.
+Expect “I start the call at eight” with the <a href="../audience/">reader table</a> and handoff.review.md beside the essay. Change only location to cache and repeat the passage. The default ignored .prosevoice/cache/handoff.review.md mirrors essay directories. Adjacent files may be tracked. Old reports stay put. Keep final assets and editable sources beside the essay.
+decisions|Writing|What can change?
+#scope|Choose the essay
 Name a Markdown essay or its ordered parts. Convert existing documents to Markdown first. On edit, the agent recognizes an identified essay or ESSAY.md and ESSAY-2.md style names. Research, instructions, generated reports and exports stay outside the essay. A missing status defaults to draft. A file marked <code>status: idea</code> stays inactive until you ask to develop it. Ask for review or ready to select those stages.
-#edits|Decide what can change
-On edit, expect findings and local source research from supplied material or research/ beside the essay. Before showing a draft the agent can clean voice and readability only in passages it wrote or rewrote this turn. Existing or uncertain prose needs approval for rewrites. Preserve protected verdicts, analogies and hedges throughout.
-Exact grammatical glossary swaps can apply automatically. A body typo needs Harper Spelling, one unambiguous suggestion, an exact matched_text span and no dictionary or protected match. Supplemental text such as captions gets proposals only. <a href="../guidance/#reader">Check a glossary swap in context</a>.
-#sources|Approve additions
-Explicit reviews and checks before showing a draft may search the web when available. For your prose the agent proposes a batch of citations for approval under Notes. It may add footnotes directly to passages it wrote or rewrote this turn. Request optional figures and confirm placement of anchors, diagrams or images in your text. Keep the sentence intact and supply descriptive alt text.
-#ready|Interpret the final check
-$pv ready handoff.md
-An unresolved <code>[needs-source]</code> blocks <code>pv ready</code>. Supply evidence or approve qualifying or removing the claim, then recheck. Keeping a marker requires an explicit user override of the editorial decision. The agent must report the override and the mechanical check still fails. For each active <code>&lt;!-- illus:A1 --&gt;</code> anchor, record a chosen asset ID or <code>selected: no-image</code> under <code>## illus:A1</code> in the illustrations report. Stale entries without anchors are ignored. Exit 1 indicates a block. A pass covers those mechanical checks only. Ask the agent to verify claims, sources, permissions and editorial quality and report skipped tools before <a href="../prompts/#export">requesting export</a>. <a href="REPO/skills/prosevoice/SKILL.md">Read the editorial rules</a>.
-help|Reference|Commands and troubleshooting
-#commands|Inspect setup
-Use the <a href="../review/#install">pv shell function for your installation</a> in the writing project. Commands without essays use the nearest Git root or current directory. Supply --project to select a directory explicitly.
-$pv config§pv resolve§pv check
-These read-only commands show effective settings, guide candidates and setup actions respectively. If a guide is unexpected, inspect the winning tier and correct its path or complete the template and remove its marker. <a href="../guidance/#config">Compare configuration scopes</a>.
-Install with <code>-g</code> for your user account across projects or omit it for a project installation. Choose guidance files independently.
-$pv init --scope project
-Init fills missing project files. Use <code>pv init --scope user</code> for personal guidance.
-Run this read-only preview to see proposed reminder edits.
-$pv rule
-!Inspect every proposed destination and confirm the changes before applying them. Even after <code>pv init --scope project</code>, discovered installations can target both project and user-wide agent instructions, including <code>~/.pi/agent/AGENTS.md</code>.
-$pv rule --apply
+$Develop my idea in handoff.md as an explanation. Keep the editable Markdown and diagram sources.
+>The idea is active now. I’ll check setup before drafting.
+#edits|Control the edit
+Before every gate the agent checks tools and required reader and voice guidance. A stale or missing reminder can still leave you ready. An unready edit quietly skips. An explicit request reports missing requirements and retries after approved help. On edit, expect local research and chat findings only. Explicit requests and checks before showing new prose can use web tools and save reports. Providers may receive text or queries. Agree on external use first and ask which checks were skipped.
+$After my edit to handoff.md, report issues in chat only. Protect “waiting on parts”.
+>The quote stays. “Initiate” could become “start” in the instruction.
+Before showing a draft the agent may clean voice and readability in passages it wrote this turn. Protect argument patterns and quotations. Allow exact grammatical glossary swaps and only Harper body Spelling with one suggestion, an exact matched_text span, no dictionary or protected match. Ask about ambiguous spans, captions and changes of meaning. A critique-only request keeps edits proposed.
+#sources|Decide what needs proof
+$Show proposed citations for my delay claim and the exact figure insertion before editing handoff.md.
+>Your log supports one delay. May I narrow the claim to yesterday?
+Approve specific wording or supply more evidence. Citations and visual insertions in your prose need approval. The agent may add sourced footnotes to its own current-turn text. Choose the asset or record no-image for an active anchor.
+#ready|Check delivery
+$Check handoff.md for readiness. List skipped tools and unresolved evidence before exporting.
+>A [needs-source] remains even with your editorial override. The mechanical check fails.
+Supply evidence or approve qualification or removal and recheck. Inspect facts, links, permissions and figures after a mechanical pass. Settle findings and verify requested exports, reporting limitations. Nothing publishes automatically. <a href="../activity/">Trace each choice</a>. See the <a href="REPO/skills/prosevoice/SKILL.md">skill instructions</a>.
+activity|Writing|How a request proceeds
+#diagram|Activity diagram
+<a href="../activity.svg">Open the full-size SVG</a>. Scroll inside the figure with touch or focus it and use arrow keys.
+%
+#entry|1. Decide whether to start
+An explicit request or an eligible essay edit enters preflight. Unrelated work and undeveloped ideas end here. Check tools and required guidance before each gate. An unready edit ends silently. For an explicit request list missing requirements, choose scope and seek approval. Defer and stop with that list and no review, or approve setup, complete the files and retry preflight.
+#gates|2. Pick one gate
+Stage or request selects DRAFT, REVIEW or READY. DRAFT checks voice and readability then sources and grammar. REVIEW checks evidence and provenance. Challenge persuasive arguments or requested explanations, otherwise bypass the challenge. Return findings to end an ordinary review. For bounded changes approve the proposed lines or ask for a revised proposal and decide again. Skip art or authorize a useful visual and agree on placement before insertion.
+#delivery|3. Resolve blockers and deliver
+READY checks sources and active visuals. Supply evidence or approve a narrower claim or removal for [needs-source]. Select an asset or no-image for unresolved anchors. Recheck after corrections. Run full editorial checks including voice, readability, facts, provenance, grammar, copy, citations and appropriate premise and reader challenges. Resolve outstanding findings and repeat checks. Return Markdown or verify the requested export against the source and disclose limitations. <a href="../decisions/#ready">Read the approval rules</a>.
+help|Support|Troubleshooting
+#commands|The agent cannot start
+$Can you find prosevoice and its helper in this session? Which tools are missing?
+An undiscovered skill calls for checking the selected agent and restarting after <a href="../review/#install">installation</a>. If the launcher is missing, check the install path, Git and uv. <a href="../implementation/#launch">Locate the helper</a>.
+#guides|Unexpected advice
+$Which reader file won and which candidates were skipped? Inspect my reminders too.
+An unfilled file can let another reader win. Fill the template and clear its marker. <a href="../guidance/config/">Trace paths</a>. A stale reminder may leave checks ready. Inspect every target and confirm before writing. <a href="../implementation/rule/">Check destinations</a>.
+#reports|Missing findings
+$Where would the handoff.md review be saved? Did a review actually run?
+An edit returns chat findings. Request an explicit review and <a href="../implementation/reports/">check the report path</a>.
+#lint|Grammar skipped
+$Was Harper available for handoff.md? List unchecked paragraphs.
+A missing harper-cli can skip grammar. Restore it and request another <a href="../implementation/language/">grammar pass</a>.
+#blocked|Delivery stopped
+$Identify the line or visual blocking handoff.md and propose a remedy.
+A source marker needs evidence or an approved change. Select a figure or no-image and <a href="../decisions/#ready">repeat readiness</a>.
+implementation|Reference|Implementation
+#launch|Run the helper
+For <a href="../review/#install">skills installs</a> choose one shell function for the shared location. User installation first, then project installation from a Git checkout.
+$pv() { uv run --script "$HOME/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
+$pv() { uv run --script "$(git rev-parse --show-toplevel)/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
+Substitute the actual skill directory when necessary. The separately installed Python package exposes prosevoice as a console command. Replace pv with prosevoice in those sessions.
+#common|Select a project
+Use --project PATH for an explicit project. Otherwise start at the nearest Git root of the invocation directory or that directory itself. Artifact resolution and essay policy use the essay’s Git root or containing directory unless pinned. Repeat --set KEY=JSON to override individual settings except during migration. Relative essay arguments start in the invocation directory.
+$pv config --project . --set 'artifacts.location="cache"' --set 'guidance.VOICE.md=["notes/voice.md"]'
+#output|Read a result
+--help prints plain help. JSON carries schema_version, command, status, data and diagnostics with code, message and paths. Exit 0 means ok (inspect skipped checks too), 1 blocked (resolve the reported condition), 2 error (correct inputs or environment).
+#setup|Inspect setup
+<a href="setup/">Inspect setup</a>
+#rule|Manage reminders
+<a href="rule/">Manage reminders</a>
+#reports|Reports and readiness
+<a href="reports/">Reports and readiness</a>
+#language|Grammar and snippets
+<a href="language/">Grammar and snippets</a>
+#migration|Migrate earlier projects
+<a href="migration/">Migrate earlier projects</a>
+implementation/setup|Helper|Inspect setup
+#version|Identify the runtime
+$pv version
+No operands. Read version, python, resource_mode and skill_root to verify the installation.
+#config|Inspect settings
+$pv config
+Read merged defaults and user and project config.json. Inspect resolved values and provenance before overriding settings. Compare sources and resolved with the expected project.
+#resolve|Find files
+$pv resolve
+Read guidance candidates and inspect guidance entries for resolved and tried. Fill missing required files. All three inspections leave files alone.
+#check|Check readiness
 $pv check
-In the check output, <code>ready: true</code> means the required tools and guides are available. Look in <code>rules</code> and <code>actions</code> for a missing or stale reminder. It can need attention while an explicit review can proceed. Preview again with <code>pv rule</code>, confirm destinations before applying edits and rerun <code>pv check</code> to verify the result.
-If pv is unknown, redefine it in this shell. If your agent cannot find prosevoice, check the installed scope and selected agent, reinstall for that agent and restart its session.
-#reports|Find a missing report
-$pv artifacts handoff.md§pv premise open.md close.md
-The first lists destinations. The second prints fingerprints in reading order. Neither creates reviews. If a report is absent, request the relevant agent pass and check the essay path. Intermediate reports default to gitignored .prosevoice/cache/ under the project, mirroring source directories. Adjacent mode puts them beside the source, where Git may track them. Final assets stay beside the essay. Review files before sharing. A local ignore rule covers Git tracking only. Agent providers and web searches may receive content.
-#lint|Check skipped grammar tools
-$pv lint handoff.md --dialect us
-If Harper reports harper-unavailable, tell the agent to report the skipped pass and run the copy editor. Install <code>harper-cli</code> (on macOS use <code>brew install harper</code>) on PATH and rerun the check for automated findings.
-#blocked|Clear a blocked review
+Read tools, guidance and installation rules. Follow actions and diagnostics. A true ready can coexist with reminder actions. This inspection writes nothing.
+#init|Seed files
+$pv init --scope project --illustrations
+After scope approval, --scope accepts project (default) or user. Seed missing config.json and blank AUDIENCE.md and VOICE.md. --illustrations adds optional ILLUSTRATIONS.md. Compare created and kept, fill the new files and check again. Inspect the cache ignore entry too.
+<a href="../../review/#setup">Return to the writing task</a>
+implementation/rule|Helper|Manage reminders
+#preview|Preview discovered installs
+$pv rule
+Read installation paths and target contents. Review targets and blocked status. Even after project initialization discovery can affect both user and project instructions. There is no scope option for this operation.
+!Inspect every target and confirm with the writer before applying any change.
+$pv rule --apply
+Write planned updates only after approval. Check again.
+$pv check
+#where|Map installations
+Project and global .claude/skills/prosevoice use .claude/rules/PROSEVOICE-PROTOCOL.md under project and home respectively. Shared project .agents/skills/prosevoice uses AGENTS.md at project root. Global ~/.agents/skills/prosevoice uses existing agent directories for ~/.pi/agent/AGENTS.md, ~/.codex/AGENTS.md and ~/.config/opencode/AGENTS.md. Direct ~/.config/opencode/skills/prosevoice uses ~/.config/opencode/AGENTS.md. Managed blocks preserve surrounding instructions. Malformed, nested or duplicate blocks prevent all writes.
+#remove|Remove a reminder
+$pv rule --remove
+Review all removal targets and obtain confirmation first.
+$pv rule --remove --apply
+$pv check
+Expect missing reminders for still-installed skills.
+<a href="../../help/#guides">Return to the writing task</a>
+implementation/reports|Helper|Reports and readiness
+#artifacts|Locate reports
+$pv artifacts handoff.md
+Read configuration for one essay. Inspect location and paths for all kinds or restrict with --kind followed by curmudgeon, steelman, illustrations, draft, review, ready, copyedit, provenance, fact-check, footnoter, red-team or cold-read. Default cache mirrors directories under .prosevoice/cache/. Adjacent uses the essay directory. Confirm before preparation.
+$pv artifacts handoff.md --kind review --apply
+Prepare directories and cache ignore where applicable. Inspect ignore_updated. Request the actual agent pass to write the report.
+#premise|Compare parts
+$pv premise open.md close.md
+Read one or more ordered essays. Compare each 16-character fingerprint in parts before reusing both reviews. No report writes.
+#ready|Locate mechanical blockers
 $pv ready handoff.md
-On edit, research stays local to supplied material and adjacent research/ files. Explicit reviews and checks before showing a draft may search the web when available. The agent proposes citations for your prose and may add footnotes directly in passages it wrote or rewrote this turn. An unresolved <code>[needs-source]</code> blocks <code>pv ready</code>. Supply evidence or approve qualifying or removing the claim and recheck. If you explicitly override the editorial decision and keep the marker, the agent must report your override. The mechanical check still fails.
-Follow the reported needs-source and visual-unresolved locations, <a href="../decisions/#ready">resolve evidence and figure selections</a> and rerun the command. For a human-readable assessment ask the agent for final review. <a href="REPO/README.md#command-reference">Full command reference</a>.
+Read one or more essays and active illustration selections without edits. Inspect ready, source, image and limitations. Follow needs-source and visual-unresolved diagnostics to the line or anchor. Resolve [needs-source] and record selected: no-image or a chosen ID under ## illus:A1 for an active &lt;!-- illus:A1 --&gt; in its illustrations report. Retry and request editorial checks even after success.
+<a href="../../decisions/#ready">Return to the writing task</a>
+implementation/language|Helper|Grammar and snippets
+#policy|Build the dictionary
+$pv policy handoff.md --out merged.txt
+Optional essay supplies sibling .harper-words unless --sidecar PATH replaces it. Merge bundled, user and project dictionaries and ignored rules. Repeat --user-dict PATH and --user-ignore PATH for extras. Override bundled files with --bundled-dictionary PATH and --bundled-ignore PATH. Check sources, dictionary and word_count. Remove temporary output when dictionary_is_temporary is true. --out PATH retains your chosen file. User and project dictionary.txt and ignore-rules.txt extend bundled policy.
+#lint|Read findings
+$pv lint handoff.md --dialect us
+One or more Markdown files use their own policy with the same repeatable --user-dict and --user-ignore options. --dialect accepts us (default), uk, au, ca or in. Inspect files and lints without essay edits. A skipped status with diagnostics can exit successfully. Restore Harper and repeat before claiming coverage. Read status, counts and each file’s lints. Treat fixable as a candidate only.
+#extract|Map skipped prose
+$pv extract handoff.md --out-md snippets.md
+Read one essay and write reader-facing snippets skipped by Harper. Use count and map to return findings to original spans. Delete temp_md after use when temp_is_temporary is true. --out-md PATH keeps the specified file.
+<a href="../../help/#lint">Return to the writing task</a>
+implementation/migration|Helper|Migrate earlier projects
+#preview|Inspect old data
+$pv migrate --project .
+Read legacy guidance, settings, policy, reports and reminders. --scope project is the default and alone permits --project PATH. For --scope user choose --user-dir PATH to override the normal user destination. --legacy-user-dir PATH selects old user data (default ~/.prose-voice). Migration rejects --set. Inspect blockers, actions and equivalence. Resolve conflicts and preview again before approval. Example user preview follows.
+$pv migrate --scope user --legacy-user-dir ~/.prose-voice --user-dir ~/.config/prosevoice
+For project conversion return to the project preview above before applying.
+#apply|Apply an approved plan
+$pv migrate --project . --apply
+Writes planned destinations and records backups and a manifest in migrations/&lt;id&gt;/manifest.json under the scope directory. Preserve the manifest and follow recovery instructions for interrupted writes. Review warnings and check setup again.
+<a href="../../guidance/config/">Return to the writing task</a>

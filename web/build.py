@@ -14,7 +14,7 @@ out.mkdir(parents=True)
 repo = 'https://github.com/dixson3/prose-voice/blob/main/'
 prefix = '/prose-voice/'
 pages = {}
-for section in re.split(r'\n@?(?=[a-z]+[|])', (base / 'guide.txt').read_text().strip()):
+for section in re.split(r'\n@?(?=[a-z/]+[|])', (base / 'guide.txt').read_text().strip()):
     slug, group, title = section.strip().splitlines()[0].split('|')
     pages[slug] = (group, title, section.splitlines()[1:])
 
@@ -40,16 +40,15 @@ for slug, (_group, title, lines) in pages.items():
             toc += f'<a href="#{anchor}">{heading}</a>'
         elif line.startswith('+'):
             destination, name, description = line[1:].split('|')
-            article += (f'<a class="card" href="{destination}/"><h3>{name}'
+            article += (f'<a class="card" href="{url(destination)}"><h3>{name}'
                         f'<span aria-hidden="true">→</span></h3><p>{description}</p></a>')
         elif line.startswith('!'):
             article += f'<p class="warning">{line[1:]}</p>'
         elif line.startswith('~'):
             sample = escape(line[1:].replace('§', '\n'))
             article += f'<pre class="sample"><code>{sample}</code></pre>'
-        elif line.startswith('$') and slug == 'home':
-            article += ('<div class="terminal"><div aria-hidden="true"><i></i><i></i><i></i>bash</div>'
-                        f'<pre tabindex="0"><span aria-hidden="true">$</span><code>{escape(line[1:])}</code></pre></div>')
+        elif line == '%':
+            article += f'''<div class="diagram" tabindex="0" role="region" aria-label="Scrollable activity diagram"><img src="{prefix}activity.svg" alt="Writer and agent activity from request through setup, alternative gates, corrections and delivery"></div>'''
         elif line.startswith('$'):
             article += '<pre tabindex="0"><code>' + escape(line[1:].replace('§', '\n')) + '</code></pre>'
         elif line.startswith('>'):
@@ -66,7 +65,7 @@ for slug, (_group, title, lines) in pages.items():
         heading = escape(title)
         sidebar = f'<aside><strong>On this page</strong>{toc}</aside>'
     target = out / url(slug).removeprefix(prefix)
-    target.mkdir(exist_ok=True)
+    target.mkdir(parents=True, exist_ok=True)
     (target / 'index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · prosevoice</title><link rel="stylesheet" href="{prefix}style.css"></head>
@@ -74,4 +73,5 @@ for slug, (_group, title, lines) in pages.items():
 <details><summary>Guide menu</summary><nav aria-label="Mobile guide">{nav}</nav></details>
 <div class="layout"><nav aria-label="Guide">{nav}</nav><main class="{'hero' if slug == 'home' else 'detail'}"><h1>{heading}</h1>{article}</main>
 {sidebar}</div></body></html>''')
+(out / 'activity.svg').write_bytes((base / 'activity.svg').read_bytes())
 (out / 'style.css').write_bytes((base / 'style.css').read_bytes())
