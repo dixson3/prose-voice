@@ -21,9 +21,14 @@ html {scroll-padding-top:72px}
 .hero h1 {font-size:clamp(2rem,6vw,4rem)}
 .hero h1 span {display:inline-block;background:#342850;color:#cebaff;border-radius:25%;padding:.06em .23em;margin-right:.3em;font-family:serif;transform:rotate(-8deg)}
 .subtitle {color:#c6afff;font-size:1.25rem;line-height:1.45;margin:.7rem 0}
-i {width:11px;height:11px;border-radius:50%;background:#ff7777}
-i+i {background:#ffd26b}
-i+i+i {background:#65db98;margin-right:8px}
+.speaker {margin:1.2rem 0 .4rem;color:#c6afff;font-weight:650;font-size:.92rem}
+.speaker + pre {margin-top:0;background:#242138;border-color:#474061}
+.speaker + pre code {font:inherit;color:#f2effa}
+.speaker + pre,blockquote {font:inherit;line-height:1.6}
+.speaker.reply {color:#9bdccc}
+.speaker + blockquote {margin-top:0;border-color:#73c4ae}
+nav strong:first-child {margin-top:0}
+.hero h2 {margin-top:1.45em}
 .actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
 .actions a {padding:.6rem 1rem;border:1px solid #ad94e9;border-radius:8px;text-decoration:none;font-weight:650}
 .actions a:first-child {color:#181324;background:#c6afff}
@@ -43,9 +48,11 @@ details {display:none;padding:1rem}
 @media(max-width:1100px){aside{display:none}.layout{grid-template-columns:13rem minmax(0,48rem)}}
 @media(max-width:780px){.cards{grid-template-columns:1fr}.layout{display:block;padding:1rem 5% 5rem}.layout nav{display:none}details{display:block}body{font-size:16px}}
 
-.diagram {overflow:auto;max-width:100%;max-height:75vh}
-.diagram img {display:block;width:1020px;max-width:none}
+.diagram {overflow:auto;max-width:100%;max-height:78vh;border:1px solid #514d66;border-radius:10px;background:#1e1e29}
+.diagram img {display:block;width:1320px;max-width:none}
+@media(min-width:1101px){.layout:has(.diagram) {grid-template-columns:13rem minmax(0,82.5rem)}.layout:has(.diagram) aside{display:none}.layout:has(.diagram) main>p{max-width:48rem}}
 .diagram:focus-visible {outline:3px solid lavender}
-pre,blockquote {white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+pre,blockquote {white-space:pre-wrap;overflow-wrap:anywhere}
 main,nav,aside {min-width:0;overflow-wrap:anywhere}
-.hero pre {color:#dfd1ff;border-left:4px solid #ba9aff}
+.hero .speaker + pre {border-left:4px solid #ba9aff}
+@media(max-width:520px){.actions a{font-size:15px}.hero h1{font-size:2.1rem}.subtitle{font-size:1.1rem}}

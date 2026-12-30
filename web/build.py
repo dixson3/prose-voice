@@ -50,9 +50,12 @@ for slug, (_group, title, lines) in pages.items():
         elif line == '%':
             article += f'''<div class="diagram" tabindex="0" role="region" aria-label="Scrollable activity diagram"><img src="{prefix}activity.svg" alt="Writer and agent activity from request through setup, alternative gates, corrections and delivery"></div>'''
         elif line.startswith('$'):
+            shell = slug.startswith('implementation') or line.startswith('$npx ')
+            if not shell:
+                article += '<div class="speaker">You</div>'
             article += '<pre tabindex="0"><code>' + escape(line[1:].replace('§', '\n')) + '</code></pre>'
         elif line.startswith('>'):
-            article += f'<blockquote>{line[1:]}</blockquote>'
+            article += f'<div class="speaker reply">Example agent reply</div><blockquote>{line[1:]}</blockquote>'
         elif line.startswith(('<div', '</div>', '<p class=')):
             article += line
         elif line:

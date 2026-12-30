@@ -78,7 +78,11 @@ def validate(files):
             assert not re.search(r'\bpv (?:[a-z]+|\()|prosevoice\.py', source)
     assert len(titles) == len(paths)
     assert '<pre tabindex="0"><code>Use prosevoice' in files['']
-    assert 'review/#install' in files[''] and 'Draft in chat only' in files['']
+    home = files[''].split('<main')[1].split('</main>')[0]
+    assert 'review/#install' in home and 'Leave my file unchanged' in home
+    assert 'Example agent reply' in home and '/prosevoice</code>' in home
+    for slug in ('audience', 'voice', 'figures', 'config'):
+        assert f'href="/prose-voice/guidance/{slug}/"' in home
     assert '<pre class="sample"><code>' + sample + '</code>' in files['review/']
     assert 'npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y' in files['review/']
     assert 'who would call the supplier' in files['review/']
@@ -104,6 +108,8 @@ def validate(files):
     assert '<!' not in files['activity.svg']
     svg = ET.fromstring(files['activity.svg'])  # noqa: S314 - local allowlisted asset
     assert svg.get('viewBox') and svg.get('aria-labelledby') == 'title desc'
+    background = svg.find('{*}rect')
+    assert background is not None and background.get('width') == background.get('height') == '100%'
     for name in ('title', 'desc'):
         element = svg.find('{*}' + name)
         assert element is not None and element.text and element.get('id') == name
