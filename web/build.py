@@ -1,0 +1,56 @@
+import re
+import shutil
+from html import escape
+from pathlib import Path
+
+base = Path(__file__).resolve().parent
+root = base / 'build'
+if root.is_symlink():
+    raise ValueError('Unsafe build directory')
+if root.exists():
+    shutil.rmtree(root)
+out = root / 'prose-voice'
+out.mkdir(parents=True)
+repo = 'https://github.com/dixson3/prose-voice/blob/main/'
+prefix = '/prose-voice/'
+pages = {}
+for section in re.split(r'\n@?(?=[a-z]+[|])', (base / 'guide.txt').read_text().strip()):
+    slug, group, title = section.strip().splitlines()[0].split('|')
+    pages[slug] = (group, title, section.splitlines()[1:])
+
+
+def url(slug):
+    return prefix if slug == 'home' else prefix + slug + '/'
+
+
+for slug, (_group, title, lines) in pages.items():
+    nav = ''
+    last = None
+    for key, (category, label, _) in pages.items():
+        if category != last:
+            nav += f'<strong>{category}</strong>'
+            last = category
+        active = ' aria-current="page"' if key == slug else ''
+        nav += f'<a href="{url(key)}"{active}>{label}</a>'
+    article = toc = ''
+    for line in lines:
+        if line.startswith('#'):
+            anchor, heading = line[1:].split('|')
+            article += f'<h2 id="{anchor}">{heading}</h2>'
+            toc += f'<a href="#{anchor}">{heading}</a>'
+        elif line.startswith('$'):
+            article += '<pre tabindex="0"><code>' + escape(line[1:].replace('§', '\n')) + '</code></pre>'
+        elif line.startswith('>'):
+            article += f'<blockquote>{line[1:]}</blockquote>'
+        elif line:
+            article += '<p>' + line.replace('REPO/', repo) + '</p>'
+    target = out / url(slug).removeprefix(prefix)
+    target.mkdir(exist_ok=True)
+    (target / 'index.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · prosevoice</title><link rel="stylesheet" href="{prefix}style.css"></head>
+<body><header><a href="{prefix}">¶ prosevoice</a><a href="https://github.com/dixson3/prose-voice">GitHub ↗</a></header>
+<details><summary>Guide menu</summary><nav aria-label="Mobile guide">{nav}</nav></details>
+<div class="layout"><nav aria-label="Guide">{nav}</nav><main><h1>{title}</h1>{article}</main>
+<aside><strong>On this page</strong>{toc}</aside></div></body></html>''')
+(out / 'style.css').write_bytes((base / 'style.css').read_bytes())

@@ -1,5 +1,7 @@
 # prose-voice
 
+[User guide · Install prosevoice and run your first review](https://dixson3.github.io/prose-voice/)
+
 [![skills.sh](https://skills.sh/b/dixson3/prose-voice)](https://skills.sh/dixson3/prose-voice)
 
 Version: **[1.1.0](VERSION)**. The repository uses semantic versioning (`MAJOR.MINOR.PATCH`); `VERSION` is the version source of truth, and release tags use the form `v1.1.0`.

@@ -1,0 +1,87 @@
+home|Start here|The prosevoice guide
+Bring your voice and a specific reader to a Markdown essay. Your agent uses prosevoice to draft, check evidence and propose edits you can judge in context.
+$npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
+<a class="card" href="review/">Run your first review →</a>
+#tasks|Choose a task
+<a class="card" href="prompts/">Draft a piece or challenge a multipart argument →</a>
+<a class="card" href="guidance/">Teach the agent your language and reader expectations →</a>
+<a class="card" href="decisions/">Decide which edits to approve before export →</a>
+<a class="card" href="help/">Look up a command or unblock a review →</a>
+review|Start here|Your first review
+#install|Install the skill
+Check for Node.js 22.20+, Git and uv with Python 3.11+ in your terminal. Run this for all projects on your account.
+$npx skills@latest add dixson3/prose-voice --skill prosevoice -g -y
+To limit installation to one Git project, run it there without <code>-g</code>. The installer normally detects agents, or uses the current agent and shared universal agents inside a recognized harness. Select your agent with <code>-a pi</code> or <code>-a claude-code</code> before <code>-y</code> if needed. Restart the agent. In a harness that exposes skill slash commands, start with <code>/prosevoice</code>. Otherwise ask by name.
+>Use prosevoice to set up this writing project. Preview the reminder rule and show me which guides need filling.
+Choose guidance scope independently of installation. For manual setup, open Bash in the writing project and define the pv function for your installation. For a global install use
+$pv() { uv run --script "$HOME/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
+For a project install use
+$pv() { uv run --script "$(git rev-parse --show-toplevel)/.agents/skills/prosevoice/scripts/prosevoice.py" "$@"; }
+#setup|Fill the two guides
+$pv init
+This creates missing config and templates under .prosevoice/ without overwriting files. Use <code>pv init --scope user</code> for personal defaults. In VOICE.md under Register write “Use short active sentences. Keep my first-person observations.” In AUDIENCE.md under The reader write “A shift lead who needs to hand off an unfinished job.” Replace placeholder instructions and remove the line containing <code>pv-template: unfilled</code> from each completed file.
+$pv rule§pv rule --apply§pv check
+Inspect the reminder preview before applying it to agent instructions. The read-only check lists dependencies and setup actions. If guidance still appears missing or unfilled, run <code>pv resolve</code>, finish the selected files and repeat the check. <a href="../help/">Diagnose remaining setup actions</a>.
+#sample|Review a handoff
+Save this invented example as <code>handoff.md</code> in the project.
+$# Before the shift ends§§I leave a note when a job is unfinished. Yesterday I wrote “waiting on parts” and went home.§§The next lead needed to know who would call the supplier. I now write the next action and the name of the person responsible.
+Send this to your agent. The helper checks setup. The agent reads the essay and judges whether the instructions work for the reader.
+>Use prosevoice to review handoff.md as an explanatory essay for shift leads. Report gaps in the instructions and propose changes before editing.
+An illustrative finding might read “The closing sentence gives a rule, but the lead has only seen the incomplete note. Show a replacement they can use.”
+>Append only this example to handoff.md and review it again. “Mira will call the supplier at 9 am about the missing parts.”
+<a href="../prompts/">Choose the next review or drafting prompt</a> · <a href="REPO/README.md">Installation reference</a>
+prompts|Writing|Prompts for daily work
+#draft|Draft from notes
+>Develop my notes about late orders into an explanatory Markdown draft in orders.md. Use the project voice and flag unsupported claims.
+Expect a working draft with a grammar pass and visible questions about missing evidence. Ask for review explicitly when you want deeper checks.
+#review|Review in reading order
+>Review orders.md for evidence and clarity. Quote each weak passage and suggest a revision.
+Expect copy and evidence findings tied to specific passages. For a series, specify the order.
+>Review open.md then close.md as one persuasive essay. Check each part and identify repeated openings and gaps between parts.
+Expect individual findings plus a judgment on the whole argument. Persuasive review adds an adversarial critique and a cold reader’s response. Explanatory review checks the accuracy and clarity of the account.
+#challenge|Test the premise
+>Pressure-test the premise of orders.md even though it explains a process. Rerun both reviews and give me the strongest objection and response.
+The critic writes a counter-essay and the steelman responds with recommendations. The agent can reuse both reports only for the same part set with matching premise fingerprints for every part. A changed fingerprint, missing report or explicit rerun triggers fresh work.
+#export|Request final delivery
+>Check orders.md for final readiness. Show unresolved issues and skipped tools. Once I approve the corrections, export a PDF and verify it against the Markdown.
+Expect editorial checks for voice, readability, facts, provenance, grammar and citations before conversion. Keep the Markdown source and editable visuals. Verify layout, figures and notes in the export. Distribution is up to you. <a href="../decisions/#ready">Check readiness blockers</a>.
+guidance|Writing|Shape the suggestions
+#voice|Give an editor a boundary
+In <a href="REPO/skills/prosevoice/templates/VOICE.md">VOICE.md</a> use Register for dialect and tone, Readability for sentence flow and Do / Don't for examples. Under How the author argues, protect a verdict such as “I would wait.” Identify analogies and deliberate hedges such as “in my experience” that affect meaning.
+#reader|Test a replacement aloud
+In <a href="REPO/skills/prosevoice/templates/AUDIENCE.md">AUDIENCE.md</a> describe a first-time dispatcher under The reader. Add the <a href="REPO/examples/AUDIENCE.md">example De-jargon table</a> entry <code>utilize → use</code>. With a direct voice, “I would wait. Then utilize the backup route.” becomes “I would wait. Then use the backup route.” The verdict stays. In “Utilization rose” the noun needs a separate decision. In a quoted button label “utilize” may need to match the screen. Ask for context before changing it.
+#figures|Guide a figure
+Use Figure text in AUDIENCE.md for accessible labels. Run <code>pv init --illustrations</code> and fill Style block and Aspect in <a href="REPO/skills/prosevoice/templates/ILLUSTRATIONS.md">ILLUSTRATIONS.md</a>, for example “Flat line drawing, wide 16:9.” Remove the unfilled marker. Adopt the filled <a href="REPO/examples/VOICE.md">voice</a> and <a href="REPO/examples/ILLUSTRATIONS.md">illustration examples</a> by deliberately copying and adapting them. Setup seeds blank templates.
+#config|Verify the selected files
+Save strict JSON in .prosevoice/config.json at the project root or $XDG_CONFIG_HOME/prosevoice/config.json (default ~/.config/prosevoice/config.json) for the user.
+${"schema_version": 1, "guidance": {"VOICE.md": ["docs/voice.md"]}, "artifacts": {"location": "adjacent"}}
+Settings increase in priority from builtin to user to project to --set. The highest list for each filename replaces lower lists. The first usable file wins independently per guide, starting with configured paths, then project .prosevoice/ and finally the user directory. Compare effective sources with attempted paths and try a temporary override.
+$pv config§pv resolve§pv resolve --set 'guidance.VOICE.md=["docs/voice.md"]'
+<a href="../help/#reports">Locate reports for this configuration</a>.
+decisions|Writing|Approve changes and export
+#scope|Choose the working source
+Name a Markdown essay or its ordered parts. Convert existing documents to Markdown first. On edit, the agent recognizes an identified essay or ESSAY.md and ESSAY-2.md style names. Research, instructions, generated reports and exports stay outside the essay. A missing status defaults to draft. A file marked <code>status: idea</code> stays inactive until you ask to develop it. Ask for review or ready to select those stages.
+#edits|Decide what can change
+On edit, expect findings and local source research from supplied material or research/ beside the essay. Before showing a draft the agent can clean voice and readability only in passages it wrote or rewrote this turn. Existing or uncertain prose needs approval for rewrites. Preserve protected verdicts, analogies and hedges throughout.
+Exact grammatical glossary swaps can apply automatically. A body typo needs Harper Spelling, one unambiguous suggestion, an exact matched_text span and no dictionary or protected match. Supplemental text such as captions gets proposals only. <a href="../guidance/#reader">Check a glossary swap in context</a>.
+#sources|Approve additions
+Explicit passes may search the web. Ask to see the proposed footnotes under Notes and approve them together for your prose. The agent may add citations to its own new prose this turn. Request optional figures and confirm placement of anchors, diagrams or images in your text. Keep the sentence intact and supply descriptive alt text.
+#ready|Interpret the final check
+$pv ready handoff.md
+Resolve each [needs-source] by supplying evidence or revising the claim. For each active <code>&lt;!-- illus:A1 --&gt;</code> anchor, record a chosen asset ID or <code>selected: no-image</code> under <code>## illus:A1</code> in the illustrations report. Stale entries without anchors are ignored. Exit 1 indicates a block. A pass covers those mechanical checks only. Ask the agent to verify claims, sources, permissions and editorial quality and report skipped tools before <a href="../prompts/#export">requesting export</a>. <a href="REPO/skills/prosevoice/SKILL.md">Read the editorial rules</a>.
+help|Reference|Commands and troubleshooting
+#commands|Inspect setup
+Use the <a href="../review/#install">pv shell function for your installation</a> in the writing project. Commands without essays use the nearest Git root or current directory. Supply --project to select a directory explicitly.
+$pv config§pv resolve§pv check
+These read-only commands show effective settings, guide candidates and setup actions respectively. If a guide is unexpected, inspect the winning tier and correct its path or complete the template and remove its marker. <a href="../guidance/#config">Compare configuration scopes</a>.
+$pv init --scope project§pv rule§pv rule --apply
+Init fills missing files. Choose user for personal guidance. Rule previews reminder edits and --apply writes them. If pv is unknown, redefine it in this shell. If your agent cannot find prosevoice, check the installed scope and selected agent, reinstall for that agent and restart its session.
+#reports|Find a missing report
+$pv artifacts handoff.md§pv premise open.md close.md
+The first lists destinations. The second prints fingerprints in reading order. Neither creates reviews. If a report is absent, request the relevant agent pass and check the essay path. Intermediate reports default to gitignored .prosevoice/cache/ under the project, mirroring source directories. Adjacent mode puts them beside the source, where Git may track them. Final assets stay beside the essay. Review files before sharing. A local ignore rule covers Git tracking only. Agent providers and web searches may receive content.
+#lint|Check skipped grammar tools
+$pv lint handoff.md --dialect us
+If Harper reports harper-unavailable, tell the agent to report the skipped pass and run the copy editor. Install <code>harper-cli</code> (on macOS use <code>brew install harper</code>) on PATH and rerun the check for automated findings.
+#blocked|Clear a blocked review
+$pv ready handoff.md
+Follow the reported needs-source and visual-unresolved locations, <a href="../decisions/#ready">resolve evidence and figure selections</a> and rerun the command. For a human-readable assessment ask the agent for final review. <a href="REPO/README.md#command-reference">Full command reference</a>.
