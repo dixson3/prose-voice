@@ -38,12 +38,31 @@ for slug, (_group, title, lines) in pages.items():
             anchor, heading = line[1:].split('|')
             article += f'<h2 id="{anchor}">{heading}</h2>'
             toc += f'<a href="#{anchor}">{heading}</a>'
+        elif line.startswith('+'):
+            destination, name, description = line[1:].split('|')
+            article += (f'<a class="card" href="{destination}/"><h3>{name}'
+                        f'<span aria-hidden="true">→</span></h3><p>{description}</p></a>')
+        elif line.startswith('!'):
+            article += f'<p class="warning">{line[1:]}</p>'
+        elif line.startswith('~'):
+            sample = escape(line[1:].replace('§', '\n'))
+            article += f'<pre class="sample"><code>{sample}</code></pre>'
+        elif line.startswith('$') and slug == 'home':
+            article += ('<div class="terminal"><div aria-hidden="true"><i></i><i></i><i></i>bash</div>'
+                        f'<pre tabindex="0"><span aria-hidden="true">$</span><code>{escape(line[1:])}</code></pre></div>')
         elif line.startswith('$'):
             article += '<pre tabindex="0"><code>' + escape(line[1:].replace('§', '\n')) + '</code></pre>'
         elif line.startswith('>'):
             article += f'<blockquote>{line[1:]}</blockquote>'
+        elif line.startswith(('<div', '</div>', '<p class=')):
+            article += line
         elif line:
             article += '<p>' + line.replace('REPO/', repo) + '</p>'
+    if slug == 'home':
+        title = '<span aria-hidden="true">¶</span>prosevoice'
+        sidebar = ''
+    else:
+        sidebar = f'<aside><strong>On this page</strong>{toc}</aside>'
     target = out / url(slug).removeprefix(prefix)
     target.mkdir(exist_ok=True)
     (target / 'index.html').write_text(f'''<!doctype html>
@@ -51,6 +70,6 @@ for slug, (_group, title, lines) in pages.items():
 <title>{title} · prosevoice</title><link rel="stylesheet" href="{prefix}style.css"></head>
 <body><header><a href="{prefix}">¶ prosevoice</a><a href="https://github.com/dixson3/prose-voice">GitHub ↗</a></header>
 <details><summary>Guide menu</summary><nav aria-label="Mobile guide">{nav}</nav></details>
-<div class="layout"><nav aria-label="Guide">{nav}</nav><main><h1>{title}</h1>{article}</main>
-<aside><strong>On this page</strong>{toc}</aside></div></body></html>''')
+<div class="layout"><nav aria-label="Guide">{nav}</nav><main class="{'hero' if slug == 'home' else 'detail'}"><h1>{title}</h1>{article}</main>
+{sidebar}</div></body></html>''')
 (out / 'style.css').write_bytes((base / 'style.css').read_bytes())

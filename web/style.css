@@ -16,11 +16,32 @@ h1,h2 {line-height:1.2;color:#faf9ff;letter-spacing:-.03em;scroll-margin-top:80p
 h1 {font-size:clamp(2rem,4vw,3rem);margin:0}
 h2 {margin:2em 0 .6em;font-size:1.45rem}
 pre,.card {display:block;padding:1rem;background:#1e1e29;border:1px solid #393947;border-radius:9px}
-.card {text-decoration:none;font-weight:600}
+html {scroll-padding-top:72px}
+.layout:has(.hero) {grid-template-columns:13rem minmax(0,56rem)}
+.hero h1 {font-size:clamp(2rem,6vw,4rem)}
+.hero h1 span {display:inline-block;background:#342850;color:#cebaff;border-radius:25%;padding:.06em .23em;margin-right:.3em;font-family:serif;transform:rotate(-8deg)}
+.subtitle {color:#c6afff;font-size:1.25rem;line-height:1.45;margin:.7rem 0}
+.terminal {background:#101018;border:1px solid #454357;border-radius:12px}
+.terminal div {display:flex;align-items:center;gap:7px;padding:.6rem 1rem;background:#252532;color:#c5c3d7;font:14px monospace;border-radius:12px 12px 0 0;user-select:none}
+i {width:11px;height:11px;border-radius:50%;background:#ff7777}
+i+i {background:#ffd26b}
+i+i+i {background:#65db98;margin-right:8px}
+.terminal pre {margin:0;border:0;border-radius:12px}
+.terminal span {color:#65db98;margin-right:.7em;user-select:none}
+.actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
+.actions a {padding:.6rem 1rem;border:1px solid #ad94e9;border-radius:8px;text-decoration:none;font-weight:650}
+.actions a:first-child {color:#181324;background:#c6afff}
+.actions a:hover {text-decoration:underline}
+.cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card {text-decoration:none}
+.card h3 {display:flex;justify-content:space-between;margin:0}
+.card p {color:#cccbdc;margin:.4rem 0 0}
+.warning {border-left:4px solid #ffcd85;padding-left:1rem}
+pre.sample {white-space:pre-wrap;overflow-wrap:anywhere}
 .card:hover {border-color:#a78bfa}
 pre {overflow:auto;background:#101018;font-size:15px}
 code {color:#bce4d6}
 blockquote {border-left:3px solid #a78bfa;padding-left:1rem;margin:1.5rem 0;color:#e4dcfa}
 details {display:none;padding:1rem}
 @media(max-width:1100px){aside{display:none}.layout{grid-template-columns:13rem minmax(0,48rem)}}
-@media(max-width:780px){.layout{display:block;padding:1rem 5% 5rem}.layout nav{display:none}details{display:block}body{font-size:16px}}
+@media(max-width:780px){.cards{grid-template-columns:1fr}.layout{display:block;padding:1rem 5% 5rem}.layout nav{display:none}details{display:block}body{font-size:16px}}
