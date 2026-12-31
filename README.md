@@ -377,6 +377,10 @@ The wheel contains `prosevoice_lib` and the skill resources (`SKILL.md`, agents,
 
 This README is the public guide. The [skill reference](skills/prosevoice/README.md) and [skill instructions](skills/prosevoice/SKILL.md) provide implementation details and exact operating rules.
 
+[RFC 0001 — Editorial policy for selected Gas City rigs](docs/rfcs/0001-gas-city-editorial-policy.md) proposes how to share the skill's editorial rules with Gas City, select documents by project and require a review before delivery.
+
+[RFC 0002 — Run ProseVoice editorial workflows as reusable EDN processes](docs/rfcs/0002-edn-editorial-workflows.md) proposes an optional Momotron package for DRAFT, REVIEW and READY. PIM records the revision, findings and decisions for each run. The standalone skill remains available.
+
 ```text
 skills/prosevoice/        skill instructions, reviewer prompts, companion rule, templates and helper
   scripts/prosevoice.py   PEP 723 launcher for the helper
