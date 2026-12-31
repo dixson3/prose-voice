@@ -7,7 +7,11 @@ a:hover,summary:hover {color:white;text-decoration:underline}
 :focus-visible {outline:3px solid #ffcd85;outline-offset:3px}
 .layout {display:grid;grid-template-columns:13rem minmax(0,48rem) 13rem;gap:4vw;justify-content:center;padding:3rem 4% 7rem}
 nav,aside,details {font-size:15px}
-.layout nav,aside {position:sticky;top:80px;align-self:start;max-height:80vh;overflow:auto;padding:5px}
+.layout nav,aside {align-self:start;padding:5px}
+.layout nav {line-height:1.35}
+.layout nav strong {margin:12px 0 3px}
+.layout nav a {padding:3px 6px}
+@media(min-height:740px){.layout nav,aside {position:sticky;top:72px}}
 strong {display:block;text-transform:uppercase;color:#aaaabc;letter-spacing:.1em;font-size:12px;margin:18px 0 8px}
 nav a,aside a {display:block;padding:6px;color:#cccbdc;text-decoration:none}
 [aria-current] {background:#302945;color:#c6afff;border-left:3px solid #a78bfa}
@@ -48,10 +52,7 @@ details {display:none;padding:1rem}
 @media(max-width:1100px){aside{display:none}.layout{grid-template-columns:13rem minmax(0,48rem)}}
 @media(max-width:780px){.cards{grid-template-columns:1fr}.layout{display:block;padding:1rem 5% 5rem}.layout nav{display:none}details{display:block}body{font-size:16px}}
 
-.diagram {overflow:auto;max-width:100%;max-height:78vh;border:1px solid #514d66;border-radius:10px;background:#1e1e29}
-.diagram img {display:block;width:1320px;max-width:none}
-@media(min-width:1101px){.layout:has(.diagram) {grid-template-columns:13rem minmax(0,82.5rem)}.layout:has(.diagram) aside{display:none}.layout:has(.diagram) main>p{max-width:48rem}}
-.diagram:focus-visible {outline:3px solid lavender}
+.diagram {display:block;width:100%;max-width:34rem;height:auto;margin:1.75rem auto;border:1px solid #514d66;border-radius:10px}
 pre,blockquote {white-space:pre-wrap;overflow-wrap:anywhere}
 main,nav,aside {min-width:0;overflow-wrap:anywhere}
 .hero .speaker + pre {border-left:4px solid #ba9aff}

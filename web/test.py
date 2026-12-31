@@ -107,7 +107,10 @@ def validate(files):
     assert 'alt="Writer and agent' in activity and 'Defer and stop' in activity and 'Recheck after corrections' in activity
     assert '<!' not in files['activity.svg']
     svg = ET.fromstring(files['activity.svg'])  # noqa: S314 - local allowlisted asset
-    assert svg.get('viewBox') and svg.get('aria-labelledby') == 'title desc'
+    assert svg.get('aria-labelledby') == 'title desc'
+    _, _, width, height = map(float, svg.attrib['viewBox'].split())
+    assert 0 < width < height and '<img class="diagram"' in activity
+    assert 'Scrollable activity diagram' not in activity
     background = svg.find('{*}rect')
     assert background is not None and background.get('width') == background.get('height') == '100%'
     for name in ('title', 'desc'):

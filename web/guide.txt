@@ -163,7 +163,7 @@ Supply evidence or approve qualification or removal and recheck. Inspect facts, 
 activity|Writing|Agent flow
 #diagram|UML activity diagram
 Start at the solid dot. Follow the bracketed choice that matches your request. The three stages are alternatives. A review can end with findings and no edits.
-<a href="../activity.svg">Open the full-size SVG</a> or <a href="#entry">read the steps</a>. Pan inside the diagram with touch or focus it and use the arrow keys.
+<a href="../activity.svg">Open the standalone SVG</a> or <a href="#entry">read the steps</a>.
 %
 #entry|1. Decide whether to start
 An explicit request or an eligible essay edit enters preflight. Unrelated work and undeveloped ideas end here. Check tools and required guidance before each gate. An unready edit ends silently. For an explicit request list missing requirements, choose scope and seek approval. Defer and stop with that list and no review, or approve setup, complete the files and retry preflight.

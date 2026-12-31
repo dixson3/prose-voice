@@ -48,7 +48,7 @@ for slug, (_group, title, lines) in pages.items():
             sample = escape(line[1:].replace('§', '\n'))
             article += f'<pre class="sample"><code>{sample}</code></pre>'
         elif line == '%':
-            article += f'''<div class="diagram" tabindex="0" role="region" aria-label="Scrollable activity diagram"><img src="{prefix}activity.svg" alt="Writer and agent activity from request through setup, alternative gates, corrections and delivery"></div>'''
+            article += f'''<img class="diagram" src="{prefix}activity.svg" alt="Writer and agent activity from request through setup, alternative gates, corrections and delivery. The steps follow below.">'''
         elif line.startswith('$'):
             shell = slug.startswith('implementation') or line.startswith('$npx ')
             if not shell:
