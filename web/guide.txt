@@ -162,16 +162,16 @@ $Check handoff.md for readiness. List skipped tools and unresolved evidence befo
 Supply evidence or approve qualification or removal and recheck. Inspect facts, links, permissions and figures after a mechanical pass. Settle findings and verify requested exports, reporting limitations. Nothing publishes automatically. <a href="../activity/">Trace each choice</a>. See the <a href="REPO/skills/prosevoice/SKILL.md">skill instructions</a>.
 activity|Writing|Agent flow
 #diagram|UML activity diagram
-Start at the solid dot. Follow the bracketed choice that matches your request. The three stages are alternatives. A review can end with findings and no edits.
+Start with <b>01</b> for every request. Follow <b>02</b> for a draft or review, or go straight to <b>03</b> for final delivery. A review can end with findings alone.
 <a href="../activity.svg">Open the standalone SVG</a> or <a href="#entry">read the steps</a>.
 %
-#entry|1. Decide whether to start
+#entry|01 · Check the writing project
 An explicit request or an eligible essay edit enters preflight. Unrelated work and undeveloped ideas end here. Check tools and required guidance before each gate. An unready edit ends silently. For an explicit request list missing requirements, choose scope and seek approval. Defer and stop with that list and no review, or approve setup, complete the files and retry preflight.
-#gates|2. Choose the stage
+#gates|02 · Draft or review
 <b>DRAFT</b> checks voice and readability together, then sources and grammar. For the handoff, the agent might flag wording that hides who is responsible.
 <b>REVIEW</b> checks grammar, evidence and where claims came from. Persuasive essays also get a skeptical reading, a cold read and a challenge to the premise. You can request these checks for an explanation. An ordinary review can finish with findings alone.
 For a substantive edit, the agent proposes wording. Approve it, request a revision or decline. Visuals are optional. Authorize the figure and agree on its placement before insertion into your prose.
-#delivery|3. Resolve blockers and deliver
+#delivery|03 · Check readiness and deliver
 <b>READY</b> checks for missing evidence and unresolved visual choices. Supply sources, approve a narrower claim or remove the claim. For each planned visual, choose an asset or record <code>no-image</code>. Recheck after corrections.
 The agent then checks voice, readability, facts, citations, grammar and the argument where appropriate. Resolve any outstanding findings or explicitly accept them. Ask for Markdown or specify an export format. The agent should compare the export with the source and disclose any checks it could not complete. <a href="../decisions/#ready">Read the approval rules</a>.
 help|Support|Troubleshooting

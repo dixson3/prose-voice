@@ -107,7 +107,7 @@ def validate(files):
     assert 'alt="Writer and agent' in activity and 'Defer and stop' in activity and 'Recheck after corrections' in activity
     assert '<!' not in files['activity.svg']
     svg = ET.fromstring(files['activity.svg'])  # noqa: S314 - local allowlisted asset
-    assert svg.get('aria-labelledby') == 'title desc'
+    assert svg.get('aria-labelledby') == 'activity-title activity-desc'
     _, _, width, height = map(float, svg.attrib['viewBox'].split())
     assert 0 < width < height and '<img class="diagram"' in activity
     assert 'Scrollable activity diagram' not in activity
@@ -115,13 +115,23 @@ def validate(files):
     assert background is not None and background.get('width') == background.get('height') == '100%'
     for name in ('title', 'desc'):
         element = svg.find('{*}' + name)
-        assert element is not None and element.text and element.get('id') == name
-    labels = {item.text for item in svg.iterfind('.//{*}text')}
-    assert {'[DRAFT]', '[REVIEW]', '[READY]', '[defer]', '[retry]', 'Verify export', 'Ready?', 'Blocked?', 'Check tools and guidance'} <= labels
-    assert len(svg.findall('.//{*}polygon')) >= 10 and len(svg.findall('.//{*}circle')) >= 3
-    edges = [e for e in svg.iter() if e.get('class') == 'edge']
-    assert len(edges) > 30 and all(e.get('marker-end') == 'url(#arrow)' or 'marker-end:url(#arrow)' in (svg.findtext('{*}style') or '') for e in edges)
-    assert sum('H' in e.attrib['d'] and 'V' in e.attrib['d'] for e in edges) >= 5
+        assert element is not None and element.text and element.get('id') == 'activity-' + name
+    panels = svg.findall('{*}g')
+    expected = {
+        'setup': {'01', 'Ready?', '[DEFER]', '[RETRY]'},
+        'writing': {'02', '[DRAFT]', '[REVIEW]', 'Edit agreed?', 'Apply agreed edits'},
+        'delivery': {'03', 'Blocked?', 'Settled?', '[RETRY]', 'or verify export'},
+    }
+    assert [panel.get('id') for panel in panels] == list(expected)
+    for panel in panels:
+        labels = {item.text for item in panel.iterfind('.//{*}text')}
+        assert expected[panel.attrib['id']] <= labels
+        assert panel.findall('{*}polygon')
+        circles = panel.findall('{*}circle')
+        centers = [(c.get('cx'), c.get('cy')) for c in circles]
+        assert len(set(centers)) < len(centers)  # Concentric circles mark an activity final.
+        edges = panel.findall('{*}path[@class="edge"]')
+        assert 0 < len(edges) <= 12 and all(e.get('marker-end') == 'url(#arrow)' for e in edges)
     assert svg.find('.//{*}marker[@id="arrow"]') is not None
     for item in svg.iter():
         assert not item.tag.endswith(('script', 'image', 'foreignObject'))
@@ -175,7 +185,7 @@ class Site(unittest.TestCase):
             ('guidance/config/', '&quot;location&quot;:', 'location:'), ('help/', '</main>', 'pv check</main>'),
             ('implementation/rule/', 'Inspect every target', 'Read'),
             ('implementation/rule/', 'pv rule</code>', 'pv rule\npv rule --apply</code>'),
-            ('activity/', 'src="/prose-voice/activity.svg"', ''), ('activity.svg', '[retry]', ''),
+            ('activity/', 'src="/prose-voice/activity.svg"', ''), ('activity.svg', '[RETRY]', ''),
             ('activity.svg', 'id="arrow"', 'id="lost"'),
         ]:
             with self.subTest(path=path, before=before):

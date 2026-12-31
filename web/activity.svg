@@ -1,173 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="2630" viewBox="0 0 480 2630" role="img" aria-labelledby="title desc">
-<title id="title">How prosevoice handles an essay request</title>
-<desc id="desc">Check tools and guidance, then choose draft, review or readiness. The writer controls changes. Resolve blockers and repeat checks before delivery.</desc>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#baa2fb"/></marker></defs>
-<style>
-text {font:17px system-ui,sans-serif;text-anchor:middle;fill:#f5f3ff}
-.edge {stroke:#baa2fb;stroke-width:2;fill:none;marker-end:url(#arrow)}
-.action,polygon {fill:#352d4c;stroke:#b499ef;stroke-width:1.6}
-polygon {fill:#233738;stroke:#87d5c1}
-.guard {font-size:16px;fill:#d4c5ff}
-.stage {font-weight:bold;fill:#a6e6d8}
-circle {fill:#e4d9ff}
-.end {stroke:#e4d9ff;stroke-width:2;fill:#1e1e29}
-</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="2220" viewBox="0 0 448 2220" role="img" aria-labelledby="activity-title activity-desc">
+<title id="activity-title">How prosevoice handles a writing request</title>
+<desc id="activity-desc">After setup, the writer can request a draft or review with approval for edits, or check readiness and resolve blockers before delivery.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#aaa6bf"/></marker></defs>
 <rect width="100%" height="100%" fill="#1e1e29"/>
-<circle cx="135" cy="32" r="10"/>
-<text x="265" y="38" class="stage">Essay request or edit</text>
-<path class="edge" d="M135 42V74"/>
-<polygon points="57,110 135,74 213,110 135,146"/>
-<text x="135" y="116">Eligible?</text>
-<path class="edge" d="M213 110H352"/>
-<text x="283" y="98" class="guard">[inactive]</text>
-<circle class="end" cx="365" cy="110" r="13"/><circle cx="365" cy="110" r="8"/>
-<path class="edge" d="M135 146V182"/>
-<text x="170" y="170" class="guard">[yes]</text>
-<polygon points="117,200 135,182 153,200 135,218"/>
-<path class="edge" d="M135 218V249"/>
-<rect class="action" x="11" y="249" width="248" height="44" rx="13"/>
-<text x="135" y="277">Check tools and guidance</text>
-<path class="edge" d="M135 293V329"/>
-<polygon points="57,365 135,329 213,365 135,401"/>
-<text x="135" y="371">Ready?</text>
-<path class="edge" d="M213 365H287"/>
-<text x="250" y="353" class="guard">[no]</text>
-<polygon points="287,365 365,329 443,365 365,401"/>
-<text x="365" y="371">Explicit?</text>
-<path class="edge" d="M365 329V290"/>
-<text x="405" y="315" class="guard">[edit]</text>
-<rect class="action" x="292" y="246" width="146" height="44" rx="13"/>
-<text x="365" y="274">Skip quietly</text>
-<path class="edge" d="M365 246V229"/>
-<circle class="end" cx="365" cy="216" r="13"/><circle cx="365" cy="216" r="8"/>
-<path class="edge" d="M365 401V442"/>
-<text x="402" y="427" class="guard">[yes]</text>
-<rect class="action" x="276" y="442" width="178" height="66" rx="13"/>
-<text x="365" y="470">List needs and</text>
-<text x="365" y="492">choose scope</text>
-<path class="edge" d="M365 508V539"/>
-<polygon points="287,575 365,539 443,575 365,611"/>
-<text x="365" y="581">Approve?</text>
-<path class="edge" d="M287 575H205"/>
-<text x="246" y="562" class="guard">[defer]</text>
-<circle class="end" cx="192" cy="575" r="13"/><circle cx="192" cy="575" r="8"/>
-<path class="edge" d="M443 575H468V178H222V200H153"/>
-<text x="302" y="165" class="guard">[approve setup]</text>
-<path class="edge" d="M135 401V630H217V660"/>
-<text x="166" y="430" class="guard">[yes]</text>
-<polygon points="139,696 217,660 295,696 217,732"/>
-<text x="217" y="702">Stage?</text>
-<path class="edge" d="M139 696H105V776"/>
-<text x="69" y="686" class="stage">[DRAFT]</text>
-<path class="edge" d="M217 732V752H324V776"/>
-<text x="295" y="741" class="stage">[REVIEW]</text>
-<path class="edge" d="M295 696H466V1974H258"/>
-<text x="381" y="684" class="stage">[READY]</text>
-<rect class="action" x="13" y="776" width="184" height="66" rx="13"/>
-<text x="105" y="804">Check voice and</text>
-<text x="105" y="826">readability</text>
-<rect class="action" x="226" y="776" width="196" height="66" rx="13"/>
-<text x="324" y="804">Check grammar,</text>
-<text x="324" y="826">facts and sources</text>
-<path class="edge" d="M105 842V896"/>
-<rect class="action" x="13" y="896" width="184" height="66" rx="13"/>
-<text x="105" y="924">Check sources</text>
-<text x="105" y="946">and grammar</text>
-<path class="edge" d="M324 842V893"/>
-<polygon points="235,929 324,893 413,929 324,965"/>
-<text x="324" y="935">Challenge?</text>
-<path class="edge" d="M324 965V1006"/>
-<text x="360" y="990" class="guard">[yes]</text>
-<rect class="action" x="231" y="1006" width="186" height="44" rx="13"/>
-<text x="324" y="1034">Test the premise</text>
-<path class="edge" d="M324 1050V1082"/>
-<path class="edge" d="M235 929H214V1100H306"/>
-<text x="177" y="1030" class="guard">[no]</text>
-<polygon points="306,1100 324,1082 342,1100 324,1118"/>
-<path class="edge" d="M324 1118V1160H235"/>
-<path class="edge" d="M105 962V1160H199"/>
-<polygon points="199,1160 217,1142 235,1160 217,1178"/>
-<path class="edge" d="M217 1178V1214"/>
-<polygon points="139,1250 217,1214 295,1250 217,1286"/>
-<text x="217" y="1256">Edit?</text>
-<path class="edge" d="M139 1250H90V1283"/>
-<text x="89" y="1237" class="guard">[no]</text>
-<rect class="action" x="10" y="1283" width="160" height="44" rx="13"/>
-<text x="90" y="1311">Return findings</text>
-<path class="edge" d="M90 1327V1358"/>
-<circle class="end" cx="90" cy="1371" r="13"/><circle cx="90" cy="1371" r="8"/>
-<path class="edge" d="M217 1286V1332"/>
-<text x="252" y="1314" class="guard">[yes]</text>
-<polygon points="199,1350 217,1332 235,1350 217,1368"/>
-<path class="edge" d="M217 1368V1400"/>
-<rect class="action" x="105" y="1400" width="224" height="44" rx="13"/>
-<text x="217" y="1428">Propose a specific edit</text>
-<path class="edge" d="M217 1444V1474"/>
-<polygon points="139,1510 217,1474 295,1510 217,1546"/>
-<text x="217" y="1516">Approve?</text>
-<path class="edge" d="M295 1510H389V1350H235"/>
-<text x="350" y="1336" class="guard">[revise]</text>
-<path class="edge" d="M139 1510H52"/>
-<text x="95" y="1498" class="guard">[decline]</text>
-<circle class="end" cx="39" cy="1510" r="13"/><circle cx="39" cy="1510" r="8"/>
-<path class="edge" d="M217 1546V1580"/>
-<text x="250" y="1569" class="guard">[yes]</text>
-<rect class="action" x="105" y="1580" width="224" height="44" rx="13"/>
-<text x="217" y="1608">Apply approved edit</text>
-<path class="edge" d="M217 1624V1652"/>
-<polygon points="139,1688 217,1652 295,1688 217,1724"/>
-<text x="217" y="1694">Visual?</text>
-<path class="edge" d="M139 1688H80V1720"/>
-<text x="83" y="1674" class="guard">[approved]</text>
-<rect class="action" x="11" y="1720" width="138" height="66" rx="13"/>
-<text x="80" y="1748">Insert agreed</text>
-<text x="80" y="1770">figure</text>
-<path class="edge" d="M80 1786V1850H199"/>
-<path class="edge" d="M217 1724V1832"/>
-<text x="250" y="1760" class="guard">[skip]</text>
-<polygon points="199,1850 217,1832 235,1850 217,1868"/>
-<path class="edge" d="M217 1868V1898"/>
-<circle class="end" cx="217" cy="1911" r="13"/><circle cx="217" cy="1911" r="8"/>
-<text x="366" y="1958" class="stage">Readiness checks</text>
-<polygon points="222,1974 240,1956 258,1974 240,1992"/>
-<path class="edge" d="M240 1992V2015"/>
-<rect class="action" x="184" y="2015" width="272" height="44" rx="13"/>
-<text x="320" y="2043">Check sources and visuals</text>
-<path class="edge" d="M240 2059V2090"/>
-<polygon points="162,2126 240,2090 318,2126 240,2162"/>
-<text x="240" y="2132">Blocked?</text>
-<path class="edge" d="M162 2126H105V2180"/>
-<text x="98" y="2114" class="guard">[yes]</text>
-<polygon points="87,2198 105,2180 123,2198 105,2216"/>
-<path class="edge" d="M87 2198H30V2073H101V2059"/>
-<rect class="action" x="26" y="2015" width="150" height="44" rx="13"/>
-<text x="101" y="2043">Fix with writer</text>
-<path class="edge" d="M101 2015V1974H222"/>
-<text x="157" y="1962" class="guard">[retry]</text>
-<path class="edge" d="M240 2162V2176H333V2194"/>
-<text x="310" y="2164" class="guard">[no]</text>
-<rect class="action" x="224" y="2194" width="218" height="44" rx="13"/>
-<text x="333" y="2222">Full editorial checks</text>
-<path class="edge" d="M333 2238V2260"/>
-<polygon points="255,2296 333,2260 411,2296 333,2332"/>
-<text x="333" y="2302">Settled?</text>
-<path class="edge" d="M255 2296H105V2216"/>
-<text x="174" y="2282" class="guard">[no]</text>
-<path class="edge" d="M333 2332V2365"/>
-<text x="368" y="2355" class="guard">[yes]</text>
-<polygon points="255,2401 333,2365 411,2401 333,2437"/>
-<text x="333" y="2407">Export?</text>
-<path class="edge" d="M255 2401H124V2460"/>
-<text x="146" y="2387" class="guard">[requested]</text>
-<rect class="action" x="35" y="2460" width="178" height="44" rx="13"/>
-<text x="124" y="2488">Verify export</text>
-<path class="edge" d="M333 2437V2460"/>
-<text x="365" y="2454" class="guard">[no]</text>
-<rect class="action" x="238" y="2460" width="190" height="44" rx="13"/>
-<text x="333" y="2488">Return Markdown</text>
-<path class="edge" d="M124 2504V2545H210"/>
-<path class="edge" d="M333 2504V2545H246"/>
-<polygon points="210,2545 228,2527 246,2545 228,2563"/>
-<path class="edge" d="M228 2563V2590"/>
-<circle class="end" cx="228" cy="2603" r="13"/><circle cx="228" cy="2603" r="8"/>
+
+<g id="setup" transform="translate(0 0)">
+<path d="M20 8H428" stroke="#48465e"/>
+<rect x="20" y="32" width="40" height="32" rx="8" fill="#41335f"/>
+<text x="40" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#c6afff">01</text>
+<text x="76" y="55" text-anchor="start" font-family="system-ui, sans-serif" font-size="22" font-weight="660" fill="#f5f3ff">Check the writing project</text>
+<path class="edge" d="M116 110V136" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M116 168V196" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M116 268V304" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M204 348H260" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M344 304V268" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M344 196V160Q344 152 336 152H132" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M344 392V440" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M116 392V432" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M116 504V532" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="208" y="315" width="48" height="24" fill="#1e1e29"/>
+<text x="232" y="333" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[NO]</text>
+<rect x="352" y="273" width="50" height="24" fill="#1e1e29"/>
+<text x="377" y="291" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[YES]</text>
+<rect x="198" y="119" width="80" height="24" fill="#1e1e29"/>
+<text x="238" y="137" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[RETRY]</text>
+<rect x="352" y="403" width="72" height="24" fill="#1e1e29"/>
+<text x="388" y="421" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[DEFER]</text>
+<rect x="124" y="399" width="56" height="24" fill="#1e1e29"/>
+<text x="152" y="417" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[YES]</text>
+<circle cx="116" cy="100" r="9" fill="#f5f3ff"/>
+<polygon points="100,152 116,136 132,152 116,168" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<rect x="20" y="196" width="192" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="116" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Check tools and</text>
+<text x="116" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">guidance files</text>
+<polygon points="28,348 116,304 204,348 116,392" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="116" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Ready?</text>
+<polygon points="260,348 344,304 428,348 344,392" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="344" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Set up?</text>
+<rect x="258" y="196" width="172" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="344" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Complete setup</text>
+<text x="344" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">with the writer</text>
+<circle cx="344" cy="454" r="13" fill="#1e1e29" stroke="#f5f3ff" stroke-width="2"/><circle cx="344" cy="454" r="7" fill="#f5f3ff"/>
+<rect x="20" y="432" width="192" height="72" rx="12" fill="#40325f" stroke="#c6afff" stroke-width="1.5"/>
+<text x="116" y="462" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#f5edff">Choose a task</text>
+<text x="116" y="486" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#f5edff">02 or 03</text>
+<circle cx="116" cy="546" r="13" fill="#1e1e29" stroke="#f5f3ff" stroke-width="2"/><circle cx="116" cy="546" r="7" fill="#f5f3ff"/>
+</g>
+
+<g id="writing" transform="translate(0 576)">
+<path d="M20 8H428" stroke="#48465e"/>
+<rect x="20" y="32" width="40" height="32" rx="8" fill="#41335f"/>
+<text x="40" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#c6afff">02</text>
+<text x="76" y="55" text-anchor="start" font-family="system-ui, sans-serif" font-size="22" font-weight="660" fill="#f5f3ff">Draft or review</text>
+<path class="edge" d="M224 110V144" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M136 188H120Q112 188 112 196V264" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M312 188H328Q336 188 336 196V264" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 336V384Q112 392 120 392H208" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M336 336V384Q336 392 328 392H240" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M224 408V444" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M224 516V556" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M120 600H80Q72 600 72 608V700" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M224 644V690" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M224 738V766" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="24" y="212" width="80" height="24" fill="#1e1e29"/>
+<text x="64" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[DRAFT]</text>
+<rect x="344" y="212" width="96" height="24" fill="#1e1e29"/>
+<text x="392" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[REVIEW]</text>
+<rect x="80" y="644" width="48" height="24" fill="#1e1e29"/>
+<text x="104" y="662" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[NO]</text>
+<rect x="232" y="654" width="56" height="24" fill="#1e1e29"/>
+<text x="260" y="672" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[YES]</text>
+<circle cx="224" cy="100" r="9" fill="#f5f3ff"/>
+<polygon points="136,188 224,144 312,188 224,232" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="224" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Request?</text>
+<rect x="16" y="264" width="192" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="112" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Check voice, flow,</text>
+<text x="112" y="318" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">sources and copy</text>
+<rect x="240" y="264" width="192" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="336" y="294" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Check evidence</text>
+<text x="336" y="318" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">and reasoning</text>
+<polygon points="208,392 224,376 240,392 224,408" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<rect x="92" y="444" width="264" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="224" y="474" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Show the draft or</text>
+<text x="224" y="498" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">propose specific edits</text>
+<polygon points="120,600 224,556 328,600 224,644" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="224" y="606" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Edit agreed?</text>
+<circle cx="72" cy="714" r="13" fill="#1e1e29" stroke="#f5f3ff" stroke-width="2"/><circle cx="72" cy="714" r="7" fill="#f5f3ff"/>
+<rect x="124" y="690" width="200" height="48" rx="12" fill="#40325f" stroke="#c6afff" stroke-width="1.5"/>
+<text x="224" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#f5edff">Apply agreed edits</text>
+<circle cx="224" cy="780" r="13" fill="#1e1e29" stroke="#f5f3ff" stroke-width="2"/><circle cx="224" cy="780" r="7" fill="#f5f3ff"/>
+</g>
+
+<g id="delivery" transform="translate(0 1392)">
+<path d="M20 8H428" stroke="#48465e"/>
+<rect x="20" y="32" width="40" height="32" rx="8" fill="#41335f"/>
+<text x="40" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#c6afff">03</text>
+<text x="76" y="55" text-anchor="start" font-family="system-ui, sans-serif" font-size="22" font-weight="660" fill="#f5f3ff">Check readiness and deliver</text>
+<path class="edge" d="M112 110V136" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 168V196" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 268V304" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M200 348H324" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M340 332V268" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M340 196V160Q340 152 332 152H128" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 392V432" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 504V540" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M200 584H332Q340 584 340 576V364" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 628V672" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="edge" d="M112 744V772" fill="none" stroke="#aaa6bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="234" y="315" width="56" height="24" fill="#1e1e29"/>
+<text x="262" y="333" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[YES]</text>
+<rect x="194" y="119" width="80" height="24" fill="#1e1e29"/>
+<text x="234" y="137" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[RETRY]</text>
+<rect x="120" y="399" width="48" height="24" fill="#1e1e29"/>
+<text x="144" y="417" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[NO]</text>
+<rect x="242" y="551" width="48" height="24" fill="#1e1e29"/>
+<text x="266" y="569" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[NO]</text>
+<rect x="120" y="638" width="56" height="24" fill="#1e1e29"/>
+<text x="148" y="656" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#9bdccc">[YES]</text>
+<circle cx="112" cy="100" r="9" fill="#f5f3ff"/>
+<polygon points="96,152 112,136 128,152 112,168" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<rect x="16" y="196" width="192" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="112" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Check sources</text>
+<text x="112" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">and visual choices</text>
+<polygon points="24,348 112,304 200,348 112,392" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="112" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Blocked?</text>
+<polygon points="324,348 340,332 356,348 340,364" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<rect x="252" y="196" width="176" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="340" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Resolve with</text>
+<text x="340" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">the writer</text>
+<rect x="16" y="432" width="192" height="72" rx="12" fill="#2a2939" stroke="#67657d" stroke-width="1.5"/>
+<text x="112" y="462" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">Run the full</text>
+<text x="112" y="486" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#f5f3ff">editorial review</text>
+<polygon points="24,584 112,540 200,584 112,628" fill="#233836" stroke="#9bdccc" stroke-width="1.6"/>
+<text x="112" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#f5f3ff">Settled?</text>
+<rect x="16" y="672" width="192" height="72" rx="12" fill="#40325f" stroke="#c6afff" stroke-width="1.5"/>
+<text x="112" y="702" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#f5edff">Return Markdown</text>
+<text x="112" y="726" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#f5edff">or verify export</text>
+<circle cx="112" cy="786" r="13" fill="#1e1e29" stroke="#f5f3ff" stroke-width="2"/><circle cx="112" cy="786" r="7" fill="#f5f3ff"/>
+</g>
 </svg>
